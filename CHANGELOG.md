@@ -1,19 +1,12 @@
 # Changelog
 
-## [2.0.4] - 2026-12-07
+## 2.0.4
 
-Patch release. The import, default export, props, defaults, and rendered markup are unchanged, so `^2.0.3` and `~2.0.3` can take it. It is not 2.1.0 because there is no new feature to opt into, and a minor would skip projects pinned with a tilde.
+Released 7 December 2026.
 
-### Fixed
+React and react-dom are external in the published build, so the component uses the host application's React. This fixes the crash on React 19, where 2.0.3 shipped its own React 16.3.2 and React 19 rejected those elements. Markup on React 16, 17 and 18 matches 2.0.3. The bundle is smaller, about 55 KB instead of 108 KB. package.json points types at index.d.ts. height and width are typed as a number or a string, and other div attributes are accepted. The value at runtime is still the same class component.
 
-- The published bundle no longer ships its own React 16.3.2. It uses the host app's React, which fixes the React 19 crash (#76, #65) where an element created by the bundled React was rejected. Markup on React 16, 17 and 18 matches 2.0.3.
-- `process` is only read behind a `typeof process` check, so a plain browser script no longer throws `process is not defined` (#64). When `process` exists, `NODE_ENV` is unchanged, and development prop-type warnings still run.
-- TypeScript: `package.json` sets `"types": "index.d.ts"`. `height` and `width` are `number | string`, `type` is the animation union, and other `<div>` attributes are accepted. The component is typed as a function returning `any` so `<ReactLoading />` typechecks on `@types/react` 16, 17, 18 and 19 even when two copies are installed (#66). The runtime value is still the same class.
-
-### Changed
-
-- `react` and `react-dom` are externals. `prop-types` stays inside the bundle, as in 2.0.3, so installs that never received that peer and script tags without a `PropTypes` global keep working.
-- `dist/react-loading.js` is about 55 KB, down from 108 KB. The 20 KB sketch was not reachable while prop-types and its development warnings stay in the file. The size check fails above 60 KB, which still catches React being bundled again.
+process is read only when it exists, so a plain browser script no longer throws. Development warnings from prop-types still run when NODE_ENV is not production. prop-types stays inside the bundle so existing installs keep working.
 
 ## [2.0.3] - 2018-07-12
 

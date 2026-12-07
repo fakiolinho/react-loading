@@ -1,0 +1,66 @@
+name: Bug
+description: A crash, a wrong render, a broken install, or behaviour that does not match the readme
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Search open issues before you file this, and remove anything private from logs.
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before you open this
+      options:
+        - label: "I searched existing issues and this is not one of them."
+          required: true
+        - label: "I can still reproduce it on the latest 2.x release."
+          required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: "What you expected, and what happened instead."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: "The smallest example that shows the problem."
+      placeholder: |
+        import ReactLoading from 'react-loading';
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: react-loading version
+      description: "The version from package.json or the tag on the script."
+      placeholder: "2.0.4"
+    validations:
+      required: true
+  - type: input
+    id: react
+    attributes:
+      label: React version
+      placeholder: "19.2.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How you installed it
+      options:
+        - "npm"
+        - "yarn"
+        - "pnpm"
+        - "Script tag"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: "Bundler, server render or browser, TypeScript version, links."

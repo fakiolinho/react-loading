@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/fakiolinho/react-loading/security/advisories/new
+    about: Please report a vulnerability privately instead of opening a public issue.
+  - name: Readme
+    url: https://github.com/fakiolinho/react-loading/blob/v2/README.md
+    about: Install, props, and which React versions the 2.x line is tested with.
