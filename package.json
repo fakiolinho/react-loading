@@ -1,16 +1,20 @@
 {
   "name": "react-loading",
-  "version": "2.0.3",
+  "version": "2.0.4",
   "description": "React loading component",
   "main": "dist/react-loading.js",
+  "types": "index.d.ts",
   "scripts": {
     "prepush": "yarn test",
-    "build": "rimraf dist && mkdir dist && webpack",
+    "build": "rimraf dist && mkdir dist && webpack && node scripts/finalize-dist.js",
     "prepublish": "npm run build",
     "start": "webpack -w",
     "pretest": "npm run lint",
     "test": "jest",
-    "lint": "eslint ./lib/**.jsx --color",
+    "test:compat": "node scripts/compat-matrix.js",
+    "test:types": "node scripts/typecheck.js",
+    "size": "node scripts/size-check.js",
+    "lint": "eslint ./lib/**.jsx ./scripts/*.js ./webpack.config.js --color",
     "coveralls": "cat ./coverage/lcov.info | coveralls",
     "travis": "npm run build && npm test && npm run coveralls",
     "release": "np"
@@ -79,6 +83,9 @@
     "moduleNameMapper": {
       "\\.svg$": "identity-obj-proxy"
     },
+    "modulePathIgnorePatterns": [
+      "<rootDir>/.tmp/"
+    ],
     "verbose": true,
     "collectCoverage": true,
     "coveragePathIgnorePatterns": [
