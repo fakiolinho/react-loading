@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.6
+
+Released 7 December 2026.
+
+Documentation only. The component code is unchanged.
+
+The 2.x readme now shows the CI badge, the npm version badge, and the coverage badge.
+
+
 ## 2.0.5
 
 Released 7 December 2026.
