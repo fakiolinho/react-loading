@@ -59,4 +59,40 @@ describe('test Loading component', () => {
     expect(spyConsoleError).not.toHaveBeenCalled();
     spyConsoleError.mockRestore();
   });
+
+  it('shows the chosen animation after the delay elapses', () => {
+    const enzymeWrapper = shallow(<Loading delay={1000} type="spin" />);
+
+    expect(enzymeWrapper.state('delayed')).toEqual(true);
+
+    jest.runTimersToTime(1000);
+    enzymeWrapper.update();
+
+    expect(enzymeWrapper.state('delayed')).toEqual(false);
+  });
+
+  it('clears the delay timer on unmount', () => {
+    const enzymeWrapper = shallow(<Loading delay={2000} />);
+    const { timeout } = enzymeWrapper.instance();
+    const spyClearTimeout = jest.spyOn(global, 'clearTimeout');
+
+    spyClearTimeout.mockClear();
+    enzymeWrapper.unmount();
+
+    expect(spyClearTimeout).toHaveBeenCalledWith(timeout);
+    spyClearTimeout.mockRestore();
+  });
+
+  it('unmounts without clearing a timer when delay is 0', () => {
+    const enzymeWrapper = shallow(<Loading />);
+    const spyClearTimeout = jest.spyOn(global, 'clearTimeout');
+
+    expect(enzymeWrapper.instance().timeout).toEqual(undefined);
+
+    spyClearTimeout.mockClear();
+    enzymeWrapper.unmount();
+
+    expect(spyClearTimeout).not.toHaveBeenCalled();
+    spyClearTimeout.mockRestore();
+  });
 });

@@ -4,7 +4,7 @@
 
 The next major version is planned in [issue #88](https://github.com/fakiolinho/react-loading/issues/88).
 
-[![CI](https://github.com/fakiolinho/react-loading/actions/workflows/ci.yml/badge.svg?branch=v2)](https://github.com/fakiolinho/react-loading/actions/workflows/ci.yml)
+[![CI](https://github.com/fakiolinho/react-loading/actions/workflows/ci.yml/badge.svg?branch=v2)](https://github.com/fakiolinho/react-loading/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/react-loading)](https://www.npmjs.com/package/react-loading) [![coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/fakiolinho/react-loading/actions/workflows/ci.yml)
 
 Easy to use loading animations for React projects. Uses SVG animations from Brent Jackson's [loading](https://github.com/jxnblk/loading) project.
 
