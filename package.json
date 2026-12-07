@@ -1,19 +1,15 @@
 {
   "name": "react-loading",
-  "version": "2.0.3",
+  "version": "2.0.5",
   "description": "React loading component",
   "main": "dist/react-loading.js",
   "scripts": {
     "prepush": "yarn test",
     "build": "rimraf dist && mkdir dist && webpack",
-    "prepublish": "npm run build",
     "start": "webpack -w",
     "pretest": "npm run lint",
     "test": "jest",
-    "lint": "eslint ./lib/**.jsx --color",
-    "coveralls": "cat ./coverage/lcov.info | coveralls",
-    "travis": "npm run build && npm test && npm run coveralls",
-    "release": "np"
+    "lint": "eslint ./lib/**.jsx --color"
   },
   "repository": {
     "type": "git",
