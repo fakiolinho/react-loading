@@ -1,0 +1,39 @@
+name: Feature request
+description: A new prop, animation, or integration
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. Describe the job you are trying to do first.
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before you open this
+      options:
+        - label: "I searched existing issues and this is not one of them."
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you are trying to do
+      description: "The job, not only the solution."
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+      description: "The prop, animation, or behaviour you have in mind."
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: What you do today
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: "React version, links, screenshots."
