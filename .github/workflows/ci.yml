@@ -1,0 +1,82 @@
+# Pull requests and pushes to main and v2.
+# "All checks passed" is the single status branch protection can require.
+# This file matches the code on main: lint, Jest with coverage, and the webpack build.
+# The React version matrix and the size script live on the v2 line.
+name: CI
+
+on:
+  push:
+    branches: [main, v2]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (Node ${{ matrix.node }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # Current LTS lines: 26 Active, 24 and 22 Maintenance (December 2026).
+        node: [22, 24, 26]
+    runs-on: ubuntu-latest
+    env:
+      # webpack 3 hashes with MD4. OpenSSL 3 rejects that unless this flag is set.
+      NODE_OPTIONS: --openssl-legacy-provider
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci --legacy-peer-deps
+      - name: Lint and unit tests with coverage
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Upload coverage
+        if: matrix.node == 22
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-node-22
+          path: coverage
+          if-no-files-found: error
+
+  package:
+    name: Package
+    runs-on: ubuntu-latest
+    env:
+      NODE_OPTIONS: --openssl-legacy-provider
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci --legacy-peer-deps
+      - run: npm run build
+      - name: npm pack dry run
+        run: npm pack --dry-run
+      - name: publint
+        run: npx --yes publint@0.3.25 --pack npm
+      - name: npm audit (published package, high severity)
+        # The tarball has no runtime dependencies. The 2018 dev toolchain is
+        # not what npm installs for an application, so audit that tree only.
+        run: npm audit --omit=dev --audit-level=high
+
+  all-checks:
+    name: All checks passed
+    if: always()
+    needs: [test, package]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every job succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for r in $RESULTS; do [ "$r" = success ] || exit 1; done

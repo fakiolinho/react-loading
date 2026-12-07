@@ -14,7 +14,7 @@ By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 - **Improve the docs.** If something confused you, it will confuse the next person.
 - **Propose a feature** in an issue before writing a large change.
 
-This repository has no issue forms. Open an issue at <https://github.com/fakiolinho/react-loading/issues>. Include the react-loading version, the React version, and whether you installed with npm or Yarn, so we can reproduce it without a round trip.
+Open an issue at <https://github.com/fakiolinho/react-loading/issues>. The forms ask for the react-loading version, the React version, and how you installed it.
 
 ## Set up
 
@@ -40,7 +40,7 @@ These are the scripts in `package.json`. Run lint, tests, and the build locally 
 | Build           | `npm run build` (`rimraf dist && mkdir dist && webpack`) |
 | Watch the build | `npm start` (`webpack -w`)                               |
 
-`.travis.yml` runs `npm run travis` on `master`. That script is `npm run build && npm test && npm run coveralls`. `prepublish` is `npm run build`. `prepush` is `yarn test`. Maintainers publish with `npm run release` (`np`).
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, tests, and the build on pull requests and on pushes to `main` and `v2`. `prepublish` is `npm run build`. `prepush` is `yarn test`. Maintainers publish with `npm run release` (`np`).
 
 ## How the code is organised
 
@@ -52,7 +52,7 @@ These are the scripts in `package.json`. Run lint, tests, and the build locally 
 | `lib/__tests__/react-loading.spec.jsx` | Jest tests (Enzyme)                                                  |
 | `index.d.ts`                           | TypeScript declarations for the component                            |
 | `webpack.config.js`                    | UMD build written to `dist/react-loading.js`, library name `Loading` |
-| `.travis.yml`                          | CI: `npm run travis` on `master`                                     |
+| `.github/workflows/ci.yml`             | CI on pull requests and on pushes to `main` and `v2`                 |
 
 ## Rules for changes
 
@@ -64,8 +64,8 @@ These are the scripts in `package.json`. Run lint, tests, and the build locally 
 ## Commit messages and pull requests
 
 - Write the subject line in the imperative ("Fix the delay test"), under about 70 characters. Use the body to explain why.
-- This repository has no pull request template.
-- CI on `master` is the Travis script above. A maintainer reviews every pull request.
+- Pull requests use the template in `.github/pull_request_template.md`.
+- CI is the GitHub Actions workflow above. A maintainer reviews every pull request.
 
 ## Releases
 
