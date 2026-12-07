@@ -7,17 +7,13 @@
   "scripts": {
     "prepush": "yarn test",
     "build": "rimraf dist && mkdir dist && webpack && node scripts/finalize-dist.js",
-    "prepublish": "npm run build",
     "start": "webpack -w",
     "pretest": "npm run lint",
     "test": "jest",
     "test:compat": "node scripts/compat-matrix.js",
     "test:types": "node scripts/typecheck.js",
     "size": "node scripts/size-check.js",
-    "lint": "eslint ./lib/**.jsx ./scripts/*.js ./webpack.config.js --color",
-    "coveralls": "cat ./coverage/lcov.info | coveralls",
-    "travis": "npm run build && npm test && npm run coveralls",
-    "release": "np"
+    "lint": "eslint ./lib/**.jsx ./scripts/*.js ./webpack.config.js --color"
   },
   "repository": {
     "type": "git",
@@ -88,9 +84,20 @@
     ],
     "verbose": true,
     "collectCoverage": true,
+    "collectCoverageFrom": [
+      "lib/react-loading.jsx"
+    ],
     "coveragePathIgnorePatterns": [
       "<rootDir>/lib/svg/",
       "<rootDir>/node_modules/"
-    ]
+    ],
+    "coverageThreshold": {
+      "global": {
+        "branches": 100,
+        "functions": 100,
+        "lines": 100,
+        "statements": 100
+      }
+    }
   }
 }
