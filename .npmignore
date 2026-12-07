@@ -10,3 +10,5 @@ coverage/
 .jshintignore
 .jshintrc
 webpack.config.js
+scripts/
+.github/
