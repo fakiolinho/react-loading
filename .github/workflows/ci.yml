@@ -62,7 +62,7 @@ jobs:
       - name: npm pack dry run
         run: npm pack --dry-run
       - name: publint
-        run: npx --yes publint@0.3.25
+        run: npx --yes publint@0.3.25 --pack npm
       - name: npm audit (published package, high severity)
         # The tarball has no runtime dependencies. The 2018 dev toolchain is
         # not what npm installs for an application, so audit that tree only.
