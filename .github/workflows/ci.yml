@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - v2
+      - master
+  pull_request:
+    branches:
+      - v2
+      - master
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: npm ci --legacy-peer-deps
+      - name: Unit tests
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Bundle size
+        run: npm run size
+      - name: React 16 to 19 matrix
+        run: npm run test:compat
+      - name: TypeScript 16 to 19
+        run: npm run test:types
