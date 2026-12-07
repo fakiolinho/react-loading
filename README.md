@@ -2,7 +2,7 @@
 
 **This is the 2.x line** ([`v2` branch](https://github.com/fakiolinho/react-loading/tree/v2)). It keeps the same import, props, defaults, and rendered markup as 2.0.3.
 
-For the current major version, see the [v3 docs](https://github.com/fakiolinho/react-loading/blob/master/README.md) and the [migration guide](https://github.com/fakiolinho/react-loading/blob/master/MIGRATION.md).
+The next major version is planned in [issue #88](https://github.com/fakiolinho/react-loading/issues/88).
 
 [![CI](https://github.com/fakiolinho/react-loading/actions/workflows/ci.yml/badge.svg?branch=v2)](https://github.com/fakiolinho/react-loading/actions/workflows/ci.yml)
 
@@ -76,12 +76,11 @@ export default Example;
 
 Other `<div>` attributes are passed through. `height` and `width` are `number | string` in `index.d.ts`. The package is still a class component at runtime. TypeScript sees a function component so it stays valid when a project has two copies of `@types/react` (#66). A `ref` still points at the class instance.
 
-## Publishing 2.x
+## Releasing
 
-Do not publish this line onto the npm `latest` tag after 3.0.0 exists.
+Push an annotated tag on the `v2` branch, for example `v2.0.5`. GitHub Actions (`.github/workflows/release.yml`) checks that the tag matches `package.json`, runs CI, publishes to npm with trusted publishing, and opens a GitHub release from the changelog. Do not run `npm publish` by hand.
 
-* Until 3.0.0 ships, publish with `npm publish` so the release stays on `latest`.
-* After 3.0.0 ships, publish with `npm publish --tag v2-latest` so a 2.x release never moves `latest` backwards.
+A 2.x release goes to the npm `latest` dist tag while `latest` is still a 2.x version. After that it goes to the `v2` dist tag. A prerelease (any version that contains a hyphen) and any major other than 2 publish on the `next` dist tag and do not move `latest`.
 
 ## License
 

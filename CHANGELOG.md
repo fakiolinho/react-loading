@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.5
+
+Released 7 December 2026.
+
+Documentation and the release workflow only. The component code is unchanged.
+
+The readme no longer links to v3 docs or a migration guide that are not in the repository. The v3 plan is [issue #88](https://github.com/fakiolinho/react-loading/issues/88). Releases are published by pushing a tag. GitHub Actions publishes to npm and opens the GitHub release. A prerelease, and any major other than 2, go to the next dist tag and do not move latest.
+
 ## 2.0.4
 
 Released 7 December 2026.
