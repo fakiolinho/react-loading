@@ -67,6 +67,10 @@ export default Example;
 | className | String | `''` |
 
 
+## Docs
+
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
+
 ## License
 
-MIT
+[MIT](LICENSE)
