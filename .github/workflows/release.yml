@@ -1,8 +1,9 @@
 # Pushing a tag such as v2.0.4 publishes a release:
 #   1. the tag must match package.json, and every CI check runs;
 #   2. npm publishes with trusted publishing (OIDC) and provenance, with no npm token;
-#   3. a 2.x version goes to the latest dist tag only while npm latest is still 2.x,
-#      otherwise it is published with dist tag v2;
+#   3. a prerelease (a version that contains a hyphen) and any major other than 2
+#      publish on the next dist tag and do not move latest. A 2.x release goes to
+#      latest while npm latest is still 2.x, otherwise it uses the v2 dist tag;
 #   4. a GitHub Release is created from the matching CHANGELOG section.
 # Do not set NPM_TOKEN. npmjs.com must list this workflow as a trusted publisher.
 name: Release
@@ -82,13 +83,24 @@ jobs:
           latest=$(npm view react-loading version)
           major=${VERSION%%.*}
           latest_major=${latest%%.*}
-          if [ "$major" = "2" ] && [ "$latest_major" != "2" ]; then
-            echo "args=--tag v2" >> "$GITHUB_OUTPUT"
-            echo "npm latest is $latest, so $VERSION publishes on dist tag v2"
-          else
-            echo "args=" >> "$GITHUB_OUTPUT"
-            echo "npm latest is $latest, so $VERSION publishes on dist tag latest"
-          fi
+          case "$VERSION" in
+            *-*)
+              echo "args=--tag next" >> "$GITHUB_OUTPUT"
+              echo "prerelease $VERSION publishes on dist tag next and does not move latest"
+              ;;
+            *)
+              if [ "$major" != "2" ]; then
+                echo "args=--tag next" >> "$GITHUB_OUTPUT"
+                echo "major $major publishes on dist tag next until latest is moved by hand"
+              elif [ "$latest_major" != "2" ]; then
+                echo "args=--tag v2" >> "$GITHUB_OUTPUT"
+                echo "npm latest is $latest, so $VERSION publishes on dist tag v2"
+              else
+                echo "args=" >> "$GITHUB_OUTPUT"
+                echo "npm latest is $latest, so $VERSION publishes on dist tag latest"
+              fi
+              ;;
+          esac
       - name: Publish
         env:
           VERSION: ${{ needs.version.outputs.version }}
@@ -104,12 +116,18 @@ jobs:
       - name: Create the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.version.outputs.version }}
         run: |
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             echo "Release $GITHUB_REF_NAME already exists"
             exit 0
           fi
+          flags=()
+          case "$VERSION" in
+            *-*) flags+=(--prerelease) ;;
+          esac
           gh release create "$GITHUB_REF_NAME" \
             --title "react-loading $GITHUB_REF_NAME" \
             --notes-file notes.md \
-            --verify-tag
+            --verify-tag \
+            "${flags[@]}"
