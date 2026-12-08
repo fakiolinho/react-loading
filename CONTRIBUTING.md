@@ -9,16 +9,18 @@ By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 ## Ways to help
 
 - **Report a wrong render** with the props, the React version, the react-loading version, and what you expected to see.
-- **Report a security problem privately.** Script inside an SVG, or a prop written into the page as HTML, counts. See [SECURITY.md](SECURITY.md). Please don't open a public issue for these.
+- **Report a security problem privately.** A script inside an SVG, or a prop written into the page as HTML, counts. See [SECURITY.md](SECURITY.md). Please don't open a public issue for these.
 - **Fix a loading type** the README already lists: `blank`, `balls`, `bars`, `bubbles`, `cubes`, `cylon`, `spin`, `spinningBubbles`, `spokes`.
 - **Improve the docs.** If something confused you, it will confuse the next person.
 - **Propose a feature** in an issue before writing a large change.
 
 Open an issue at <https://github.com/fakiolinho/react-loading/issues>. The forms ask for the react-loading version, the React version, and how you installed it.
 
+2.x fixes go to the `v2` branch. This branch is 3.x. A 2.x change should not land here, and a breaking 3.x change should not land on `v2`.
+
 ## Set up
 
-You need Node.js and npm. `package.json` does not set an `engines` field. `package-lock.json` is the lockfile for npm. `yarn.lock` is also in the repository if you use Yarn. Peer dependencies are `react` `>=0.14.0` and `prop-types` `^15.6.0`.
+You need Node.js 18 or newer and npm. `package-lock.json` is the lockfile. Peer dependencies are `react` `>=18` and `react-dom` `>=18`.
 
 ```bash
 git clone https://github.com/fakiolinho/react-loading.git && cd react-loading
@@ -30,35 +32,35 @@ npm install
 
 ## The checks
 
-These are the scripts in `package.json`. Run lint, tests, and the build locally before you push. `npm test` runs lint first, because `pretest` is `npm run lint`.
+| Check            | Command                |
+| ---------------- | ---------------------- |
+| Install          | `npm install`          |
+| Lint             | `npm run lint`         |
+| Format           | `npm run format:check` |
+| Types            | `npm run typecheck`    |
+| Tests            | `npm test`             |
+| Build            | `npm run build`        |
+| Size             | `npm run size`         |
+| All of the above | `npm run check`        |
 
-| Check           | Command                                                  |
-| --------------- | -------------------------------------------------------- |
-| Install         | `npm install`                                            |
-| Lint            | `npm run lint` (`eslint ./lib/**.jsx --color`)           |
-| Tests           | `npm test` (`jest`, after the `pretest` lint)            |
-| Build           | `npm run build` (`rimraf dist && mkdir dist && webpack`) |
-| Watch the build | `npm start` (`webpack -w`)                               |
-
-GitHub Actions (`.github/workflows/ci.yml`) runs lint, tests, and the build on pull requests and on pushes to `main` and `v2`. `prepublish` is `npm run build`. `prepush` is `yarn test`. Maintainers publish with `npm run release` (`np`).
+GitHub Actions (`.github/workflows/ci.yml`) runs those checks on pull requests and on pushes to `main`, plus publint, `@arethetypeswrong/cli`, `npm audit`, a React 18.3 and 19 run, and type and consumer fixtures. `prepublishOnly` is `npm run build`.
 
 ## How the code is organised
 
-| Path                                   | What it is                                                           |
-| -------------------------------------- | -------------------------------------------------------------------- |
-| `lib/react-loading.jsx`                | The component: props, the delay, and the div that renders the SVG    |
-| `lib/svg/`                             | SVG animations, imported as raw text                                 |
-| `lib/svg/index.js`                     | Maps each `type` name to its SVG                                     |
-| `lib/__tests__/react-loading.spec.jsx` | Jest tests (Enzyme)                                                  |
-| `index.d.ts`                           | TypeScript declarations for the component                            |
-| `webpack.config.js`                    | UMD build written to `dist/react-loading.js`, library name `Loading` |
-| `.github/workflows/ci.yml`             | CI on pull requests and on pushes to `main` and `v2`                 |
+| Path                            | What it is                                             |
+| ------------------------------- | ------------------------------------------------------ |
+| `src/index.tsx`                 | The component: props, the delay, and the wrapper `div` |
+| `src/animations/`               | One React SVG component per loading type               |
+| `test/`                         | Vitest and React Testing Library                       |
+| `tsup.config.ts`                | ESM and CommonJS build, with generated declarations    |
+| `.github/workflows/ci.yml`      | CI                                                     |
+| `.github/workflows/release.yml` | Publishes a 3.x tag to the npm `next` dist tag         |
 
 ## Rules for changes
 
-1. **Keep documented props working.** The README props are `type`, `color`, `delay`, `height`, `width`, and `className`. Defaults live in `defaultProps` in `lib/react-loading.jsx`: `color` is `#fff`, `delay` is `0`, `type` is `balls`, `height` is `64`, `width` is `64`. A default change needs a test and a note in the pull request.
-2. **Test the behaviour you change.** Tests live in `lib/__tests__/react-loading.spec.jsx`.
-3. **Keep the SVG files as drawing markup.** They are inserted with `dangerouslySetInnerHTML`. Do not add a `script` element, an event handler, or a URL the browser will request.
+1. **Keep documented props working.** The README props are `type`, `color`, `delay`, `height`, `width`, `className`, and `style`. Defaults live in `src/index.tsx`: `color` is `#fff`, `delay` is `0`, `type` is `balls`, `height` is `64`, `width` is `64`. A default change needs a test and a note in the pull request.
+2. **Test the behaviour you change.** Tests live in `test/`.
+3. **Draw with React elements.** Do not inject SVG text, and do not add a `script` element, an event handler, or a URL the browser will request.
 4. **Small pull requests.** One fix per pull request is easier to review and to revert.
 
 ## Commit messages and pull requests
@@ -69,7 +71,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs lint, tests, and the build on p
 
 ## Releases
 
-Maintainers publish with `npm run release`, which runs `np`. Published tags on this repository run from v0.1.0 to v2.0.3. The `package.json` version is 2.0.3.
+Maintainers publish by pushing a tag that matches `package.json`, such as `v3.0.0-next.0`. GitHub Actions publishes to npm with trusted publishing. 3.x tags go to the `next` dist tag and do not move `latest`. See [MIGRATION.md](MIGRATION.md).
 
 ## License
 

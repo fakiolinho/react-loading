@@ -2,7 +2,7 @@
 
 react-loading renders loading animations inside other people's React apps. Markup that the component injects is a security bug when it is not the static SVG shipped in this repository. Examples:
 
-- an SVG file under `lib/svg/` contains a `script` element, an event handler, or a URL that the browser will request (the `xmlns="http://www.w3.org/2000/svg"` namespace on those files is not a request);
+- an animation component contains a `script` element, an event handler, or a URL that the browser will request (the `xmlns="http://www.w3.org/2000/svg"` namespace on an `<svg>` is not a request);
 - a prop value is written into the page as HTML;
 - the package published to npm is not the build this repository produces.
 
@@ -24,17 +24,18 @@ Please include:
 
 ## Supported versions
 
-Published git tags are the release lines below. The latest published release is v2.0.3, which is also the `package.json` version.
+The stable supported line is 2.x (`npm i react-loading@2`). 3.x is the prerelease line on the npm `next` dist tag (`3.0.0-next.0` and later). Older tags are listed so a report can name the version it hit.
 
-| Line | Tags             |
-| ---- | ---------------- |
-| 0.1  | v0.1.0 to v0.1.5 |
-| 0.2  | v0.2.0 to v0.2.6 |
-| 1.0  | v1.0.0 to v1.0.6 |
-| 2.0  | v2.0.0 to v2.0.3 |
+| Line | Tags                                                          |
+| ---- | ------------------------------------------------------------- |
+| 0.1  | v0.1.0 to v0.1.5                                              |
+| 0.2  | v0.2.0 to v0.2.6                                              |
+| 1.0  | v1.0.0 to v1.0.6                                              |
+| 2.x  | v2.0.0 and later 2.x tags. This is the supported stable line. |
+| 3.x  | Prereleases on the `next` dist tag, starting at 3.0.0-next.0. |
 
 ## Known limits that are not vulnerabilities
 
 - **The app chooses the props.** `color`, `height`, `width`, `className`, and any other attributes passed through to the wrapper come from the application that renders the component.
-- **The drawings are files in the package.** The component does not fetch animation data when it renders. The `xmlns` value is the SVG namespace.
-- **An unknown `type` selects no other file.** Only the names exported from `lib/svg/index.js` map to an SVG.
+- **The drawings are components in the package.** The component does not fetch animation data when it renders. The `xmlns` value is the SVG namespace.
+- **An unknown `type` draws the blank loader.** Only the nine names in the README select an animation.

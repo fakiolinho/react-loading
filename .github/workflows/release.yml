@@ -1,0 +1,123 @@
+# Pushing a 3.x tag publishes a prerelease or a 3.x build to npm dist tag `next`.
+# This workflow never publishes to `latest`. Moving `latest` is a later maintainer
+# decision (issue #88). Trusted publishing uses OIDC. Do not set NPM_TOKEN.
+# npmjs.com must list .github/workflows/release.yml as a trusted publisher.
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+      - 'v3.*-next.*'
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    name: Check the version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - id: v
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json ($version)"
+            exit 1
+          fi
+          grep -q "^## $version\$" CHANGELOG.md || {
+            echo "::error::CHANGELOG.md has no '## $version' section"
+            exit 1
+          }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  checks:
+    name: Checks
+    needs: version
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    name: Publish to npm and GitHub
+    needs: [version, checks]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Recent npm
+        run: |
+          npm install -g npm@11
+          npm --version
+          node -e 'const p=process.argv[1].split(".").map(Number); if (p[0]<11 || (p[0]===11 && (p[1]<5 || (p[1]===5 && p[2]<1)))) { console.error("npm "+process.argv[1]+" is older than 11.5.1"); process.exit(1); }' "$(npm --version)"
+      - name: Install
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Release notes from CHANGELOG.md
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          awk -v v="## $VERSION" '$0 == v {on=1; next} /^## / && on {exit} on' CHANGELOG.md > notes.md
+          test -s notes.md
+          cat notes.md
+      - name: Choose the dist tag
+        id: dist
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          # Every 3.x version, including v3.*-next.* prereleases, goes to `next`.
+          # The tag is always passed. Omitting it would publish to `latest`.
+          case "$VERSION" in
+            3.*)
+              echo "args=--tag next" >> "$GITHUB_OUTPUT"
+              echo "$VERSION publishes on dist tag next and does not move latest"
+              ;;
+            *)
+              echo "::error::This workflow only publishes 3.x to the next dist tag. Refusing $VERSION. 2.x is released from the v2 branch."
+              exit 1
+              ;;
+          esac
+      - name: Publish
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+          DIST_ARGS: ${{ steps.dist.outputs.args }}
+        run: |
+          if [ "$DIST_ARGS" != "--tag next" ]; then
+            echo "::error::Refusing to publish without --tag next (got '$DIST_ARGS'). latest must not move."
+            exit 1
+          fi
+          if npm view "react-loading@$VERSION" version >/dev/null 2>&1; then
+            echo "react-loading@$VERSION is already on npm"
+            exit 0
+          fi
+          # shellcheck disable=SC2086
+          npm publish --provenance --access public $DIST_ARGS
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "Release $GITHUB_REF_NAME already exists"
+            exit 0
+          fi
+          flags=()
+          case "$VERSION" in
+            *-*) flags+=(--prerelease) ;;
+          esac
+          gh release create "$GITHUB_REF_NAME" \
+            --title "react-loading $GITHUB_REF_NAME" \
+            --notes-file notes.md \
+            --verify-tag \
+            "${flags[@]}"

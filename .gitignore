@@ -2,6 +2,8 @@
 node_modules/
 dist/
 coverage/
+.tmp/
+*.tgz
 ### macOS ###
 *.DS_Store
 .AppleDouble
