@@ -1,0 +1,7 @@
+{
+  "name": "react-loading-next-fixture",
+  "private": true,
+  "scripts": {
+    "build": "next build"
+  }
+}

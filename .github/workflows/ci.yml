@@ -1,12 +1,10 @@
-# Pull requests and pushes to main and v2.
+# Pull requests and pushes to main.
 # "All checks passed" is the single status branch protection can require.
-# This file matches the code on main: lint, Jest with coverage, and the webpack build.
-# The React version matrix and the size script live on the v2 line.
 name: CI
 
 on:
   push:
-    branches: [main, v2]
+    branches: [main]
   pull_request:
   workflow_call:
 
@@ -26,19 +24,24 @@ jobs:
         # Current LTS lines: 26 Active, 24 and 22 Maintenance (December 2026).
         node: [22, 24, 26]
     runs-on: ubuntu-latest
-    env:
-      # webpack 3 hashes with MD4. OpenSSL 3 rejects that unless this flag is set.
-      NODE_OPTIONS: --openssl-legacy-provider
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with:
           node-version: ${{ matrix.node }}
-      - run: npm ci --legacy-peer-deps
-      - name: Lint and unit tests with coverage
+      - run: npm ci
+      - name: Lint, format and typecheck
+        if: matrix.node == 22
+        run: |
+          npm run lint
+          npm run format:check
+          npm run typecheck
+      - name: Unit tests with coverage
         run: npm test
-      - name: Build
-        run: npm run build
+      - name: Build and size
+        run: |
+          npm run build
+          npm run size
       - name: Upload coverage
         if: matrix.node == 22
         uses: actions/upload-artifact@v7
@@ -50,28 +53,59 @@ jobs:
   package:
     name: Package
     runs-on: ubuntu-latest
-    env:
-      NODE_OPTIONS: --openssl-legacy-provider
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - run: npm ci --legacy-peer-deps
+      - run: npm ci
       - run: npm run build
       - name: npm pack dry run
         run: npm pack --dry-run
       - name: publint
-        run: npx --yes publint@0.3.25 --pack npm
-      - name: npm audit (published package, high severity)
-        # The tarball has no runtime dependencies. The 2018 dev toolchain is
-        # not what npm installs for an application, so audit that tree only.
-        run: npm audit --omit=dev --audit-level=high
+        run: npx --no-install publint --pack npm
+      - name: are the types wrong
+        run: npx --no-install attw --pack .
+      - name: npm audit (high severity)
+        run: npm audit --audit-level=high
+
+  react:
+    name: React ${{ matrix.react }}
+    strategy:
+      fail-fast: false
+      matrix:
+        react: ['18.3.1', '19']
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Install React ${{ matrix.react }}
+        run: npm install --no-save --no-fund react@${{ matrix.react }} react-dom@${{ matrix.react }}
+      - name: Client and server tests
+        run: npx vitest run
+
+  fixtures:
+    name: Type and consumer fixtures
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - name: Type fixtures (@types/react 18 and 19, bundler and node16)
+        run: npm run test:types
+      - name: Consumer fixtures (Node require, Vite, Next.js)
+        run: npm run test:consumers
 
   all-checks:
     name: All checks passed
     if: always()
-    needs: [test, package]
+    needs: [test, package, react, fixtures]
     runs-on: ubuntu-latest
     steps:
       - name: Every job succeeded
