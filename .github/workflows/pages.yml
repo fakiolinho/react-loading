@@ -26,9 +26,7 @@ jobs:
           node-version: 22
       - uses: actions/configure-pages@v6
       - run: npm ci
-        working-directory: demo
-      - run: npm run build
-        working-directory: demo
+      - run: npm run demo:build
       - uses: actions/upload-pages-artifact@v5
         with:
           path: demo/dist

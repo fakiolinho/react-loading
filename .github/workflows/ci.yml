@@ -96,9 +96,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-        working-directory: demo
-      - run: npm run build
-        working-directory: demo
+      - run: npm run demo:build
 
   fixtures:
     name: Type and consumer fixtures

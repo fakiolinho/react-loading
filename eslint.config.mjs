@@ -18,7 +18,7 @@ export default tseslint.config(
   },
   eslint.configs.recommended,
   {
-    files: ['scripts/**/*.mjs', 'eslint.config.mjs', 'demo/vite.config.js'],
+    files: ['scripts/**/*.mjs', 'eslint.config.mjs', 'demo/vite.config.mjs'],
     languageOptions: {
       globals: globals.node,
     },
