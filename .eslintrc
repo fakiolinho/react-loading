@@ -9,6 +9,9 @@
   "extends": "airbnb",
   "rules": {
     "no-unused-vars": 0,
-    "react/require-default-props": 0
+    "react/require-default-props": 0,
+    "object-curly-newline": 0,
+    "function-paren-newline": 0,
+    "arrow-parens": 0
   }
 }
