@@ -1,5 +1,3 @@
-
-
 const { spawnSync } = require('child_process');
 const { createRequire } = require('module');
 const fs = require('fs');
@@ -41,13 +39,11 @@ function installJsdom() {
   const pkg = path.join(dir, 'package.json');
   if (!fs.existsSync(path.join(dir, 'node_modules', 'jsdom'))) {
     writeJson(pkg, { name: 'jsdom-tool', private: true });
-    run('npm', [
-      'install',
-      '--no-save',
-      '--no-package-lock',
-      '--silent',
-      'jsdom@24.1.3',
-    ], dir);
+    run(
+      'npm',
+      ['install', '--no-save', '--no-package-lock', '--silent', 'jsdom@24.1.3'],
+      dir,
+    );
   }
   return pkg;
 }
@@ -73,25 +69,29 @@ function installFixture(version, tarball) {
     name: `fixture-react-${version}`,
     private: true,
   });
-  run('npm', [
-    'install',
-    '--no-save',
-    '--no-package-lock',
-    '--legacy-peer-deps',
-    '--silent',
-    `react@${version}`,
-    `react-dom@${version}`,
-    tarball,
-  ], dir);
+  run(
+    'npm',
+    [
+      'install',
+      '--no-save',
+      '--no-package-lock',
+      '--legacy-peer-deps',
+      '--silent',
+      `react@${version}`,
+      `react-dom@${version}`,
+      tarball,
+    ],
+    dir,
+  );
   return dir;
 }
 
 function renderFixture(dir, jsdomPackageJson) {
-  const result = spawnSync(process.execPath, [
-    path.join(__dirname, 'render-one.js'),
-    dir,
-    jsdomPackageJson,
-  ], { encoding: 'utf8', timeout: 30000 });
+  const result = spawnSync(
+    process.execPath,
+    [path.join(__dirname, 'render-one.js'), dir, jsdomPackageJson],
+    { encoding: 'utf8', timeout: 30000 },
+  );
   const line = (result.stdout || '').trim().split('\n').pop();
   let parsed = null;
   if (line) {
@@ -126,7 +126,11 @@ function diffMarkup(before, after) {
 
 function assertExports(row, label) {
   const exp = row.exports;
-  if (!exp.esModule || !exp.defaultIsFunction || exp.defaultName !== 'Loading') {
+  if (
+    !exp.esModule ||
+    !exp.defaultIsFunction ||
+    exp.defaultName !== 'Loading'
+  ) {
     throw new Error(`${label} export shape changed: ${JSON.stringify(exp)}`);
   }
   const props = exp.defaultProps;
@@ -173,9 +177,16 @@ function umdSmoke(bundlePath, reactDir) {
     throw new Error('UMD global Loading.default is missing');
   }
   const ReactDOMServer = loaded.fixtureRequire('react-dom/server');
-  const html = ReactDOMServer.renderToString(loaded.React.createElement(exported.default, { type: 'balls', color: '#fff' }));
+  const html = ReactDOMServer.renderToString(
+    loaded.React.createElement(exported.default, {
+      type: 'balls',
+      color: '#fff',
+    }),
+  );
   if (html.indexOf('<div') !== 0 || html.indexOf('animateTransform') === -1) {
-    throw new Error(`UMD render did not produce the balls svg: ${html.slice(0, 180)}`);
+    throw new Error(
+      `UMD render did not produce the balls svg: ${html.slice(0, 180)}`,
+    );
   }
   return html;
 }
@@ -193,7 +204,9 @@ function expectProcessCrash(bundlePath, reactDir) {
 }
 
 function crashLooksLikeReact19(message) {
-  return /React child|older version of React|\$\$typeof|incompatible/.test(message || '');
+  return /React child|older version of React|\$\$typeof|incompatible/.test(
+    message || '',
+  );
 }
 
 function main() {
@@ -202,17 +215,23 @@ function main() {
   const fixedTarball = packCurrent();
   const baselineTarball = packPublished();
   const baselineFile = path.join(tmp, 'baseline.js');
-  const extracted = spawnSync('tar', ['-xOf', baselineTarball, 'package/dist/react-loading.js'], {
-    encoding: 'utf8',
-    maxBuffer: 10 * 1024 * 1024,
-  });
+  const extracted = spawnSync(
+    'tar',
+    ['-xOf', baselineTarball, 'package/dist/react-loading.js'],
+    {
+      encoding: 'utf8',
+      maxBuffer: 10 * 1024 * 1024,
+    },
+  );
   if (extracted.status !== 0) {
     throw new Error(extracted.stderr || 'failed to read the 2.0.3 bundle');
   }
   fs.writeFileSync(baselineFile, extracted.stdout);
   const baselineSize = fs.statSync(baselineFile).size;
   if (baselineSize !== 108182) {
-    throw new Error(`Downloaded 2.0.3 dist is ${baselineSize} bytes, expected 108182`);
+    throw new Error(
+      `Downloaded 2.0.3 dist is ${baselineSize} bytes, expected 108182`,
+    );
   }
 
   const fixedDist = path.join(repo, 'dist', 'react-loading.js');
@@ -226,11 +245,19 @@ function main() {
     const after = renderFixture(fixedDir, jsdomPackageJson);
 
     if (entry.name === '19') {
-      if (!before.parsed || before.parsed.ok || !crashLooksLikeReact19(before.parsed.message)) {
-        throw new Error(`2.0.3 on React 19 should crash. Got ${before.stdout}\n${before.stderr}`);
+      if (
+        !before.parsed ||
+        before.parsed.ok ||
+        !crashLooksLikeReact19(before.parsed.message)
+      ) {
+        throw new Error(
+          `2.0.3 on React 19 should crash. Got ${before.stdout}\n${before.stderr}`,
+        );
       }
       if (!after.parsed || !after.parsed.ok) {
-        throw new Error(`Fix should render on React 19. Got ${after.stdout}\n${after.stderr}`);
+        throw new Error(
+          `Fix should render on React 19. Got ${after.stdout}\n${after.stderr}`,
+        );
       }
       assertExports(after.parsed, 'React 19 fix');
       if (after.parsed.ssr['type:balls'].indexOf('animateTransform') === -1) {
@@ -245,10 +272,14 @@ function main() {
     }
 
     if (!before.parsed || !before.parsed.ok) {
-      throw new Error(`2.0.3 failed on React ${entry.version}\n${before.stdout}\n${before.stderr}`);
+      throw new Error(
+        `2.0.3 failed on React ${entry.version}\n${before.stdout}\n${before.stderr}`,
+      );
     }
     if (!after.parsed || !after.parsed.ok) {
-      throw new Error(`Fix failed on React ${entry.version}\n${after.stdout}\n${after.stderr}`);
+      throw new Error(
+        `Fix failed on React ${entry.version}\n${after.stdout}\n${after.stderr}`,
+      );
     }
     assertExports(before.parsed, `2.0.3 React ${entry.version}`);
     assertExports(after.parsed, `fix React ${entry.version}`);
@@ -257,9 +288,13 @@ function main() {
       const sample = problems[0];
       const mode = sample.split(' ')[0];
       const name = sample.slice(mode.length + 1);
-      throw new Error(`Markup mismatch on React ${entry.version}: ${problems.join(', ')
-      }\n--- 2.0.3 ${sample} ---\n${before.parsed[mode][name]
-      }\n--- fix ---\n${after.parsed[mode][name]}`);
+      throw new Error(
+        `Markup mismatch on React ${entry.version}: ${problems.join(
+          ', ',
+        )}\n--- 2.0.3 ${sample} ---\n${
+          before.parsed[mode][name]
+        }\n--- fix ---\n${after.parsed[mode][name]}`,
+      );
     }
     rows.push({
       react: entry.version,
@@ -276,10 +311,14 @@ function main() {
   process.stdout.write(`2.0.3 dist ${baselineSize} bytes\n`);
   process.stdout.write(`fixed dist ${fixedSize} bytes\n`);
   rows.forEach((row) => {
-    process.stdout.write(`React ${row.react} | 2.0.3 ${row.baseline} | fix ${row.fixed}\n`);
+    process.stdout.write(
+      `React ${row.react} | 2.0.3 ${row.baseline} | fix ${row.fixed}\n`,
+    );
   });
   process.stdout.write(`2.0.3 UMD without process: ${processCrash}\n`);
-  process.stdout.write(`fixed UMD without process: rendered ${umdHtml.length} chars\n`);
+  process.stdout.write(
+    `fixed UMD without process: rendered ${umdHtml.length} chars\n`,
+  );
   process.stdout.write('compat matrix passed\n');
 }
 

@@ -1,5 +1,3 @@
-
-
 const { createRequire } = require('module');
 const path = require('path');
 
@@ -7,7 +5,9 @@ const fixtureDir = process.argv[2];
 const jsdomPackageJson = process.argv[3];
 
 if (!fixtureDir || !jsdomPackageJson) {
-  process.stderr.write('usage: render-one.js <fixtureDir> <jsdom package.json>\n');
+  process.stderr.write(
+    'usage: render-one.js <fixtureDir> <jsdom package.json>\n',
+  );
   process.exit(2);
 }
 
@@ -70,7 +70,7 @@ const TYPES = [
   'spokes',
 ];
 
-const cases = TYPES.map(type => ({
+const cases = TYPES.map((type) => ({
   name: `type:${type}`,
   props: { type, color: '#fff' },
 }));
@@ -80,12 +80,21 @@ cases.push(
   {
     name: 'percent',
     props: {
-      type: 'bars', height: '20%', width: '20%', color: 'red',
+      type: 'bars',
+      height: '20%',
+      width: '20%',
+      color: 'red',
     },
   },
   { name: 'px-string', props: { type: 'spin', height: '40px', width: '40px' } },
-  { name: 'numeric-string', props: { type: 'cubes', height: '64', width: '32' } },
-  { name: 'className', props: { type: 'spokes', className: 'loader', id: 'spinner' } },
+  {
+    name: 'numeric-string',
+    props: { type: 'cubes', height: '64', width: '32' },
+  },
+  {
+    name: 'className',
+    props: { type: 'spokes', className: 'loader', id: 'spinner' },
+  },
   { name: 'delay', props: { type: 'balls', delay: 500, color: '#fff' } },
 );
 
@@ -148,9 +157,10 @@ try {
       defaultIsFunction: typeof loaded.default === 'function',
       defaultName: loaded.default && loaded.default.name,
       defaultProps: loaded.default && loaded.default.defaultProps,
-      propTypeKeys: loaded.default && loaded.default.propTypes
-        ? Object.keys(loaded.default.propTypes).sort()
-        : [],
+      propTypeKeys:
+        loaded.default && loaded.default.propTypes
+          ? Object.keys(loaded.default.propTypes).sort()
+          : [],
     },
     ssr: rendered.ssr,
     client: rendered.client,
@@ -158,11 +168,13 @@ try {
   process.stdout.write(`${JSON.stringify(result)}\n`);
   process.exit(0);
 } catch (error) {
-  process.stdout.write(`${JSON.stringify({
-    ok: false,
-    react: React.version,
-    name: error && error.name,
-    message: error && error.message,
-  })}\n`);
+  process.stdout.write(
+    `${JSON.stringify({
+      ok: false,
+      react: React.version,
+      name: error && error.name,
+      message: error && error.message,
+    })}\n`,
+  );
   process.exit(1);
 }

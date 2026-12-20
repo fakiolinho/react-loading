@@ -1,5 +1,3 @@
-
-
 const fs = require('fs');
 const path = require('path');
 
@@ -15,7 +13,8 @@ const PUBLISHED_2_0_3 = 108182;
 // warnings behave as they do today. 60KB still fails if React is inlined
 // again (that file is about 108KB).
 const BUDGET = 60 * 1024;
-const GUARD = '(typeof process!=="undefined"&&process.env&&process.env.NODE_ENV)';
+const GUARD =
+  '(typeof process!=="undefined"&&process.env&&process.env.NODE_ENV)';
 
 function fail(message) {
   process.stderr.write(`${message}\n`);
@@ -31,8 +30,12 @@ const { size } = fs.statSync(file);
 const mapStat = fs.existsSync(mapFile) ? fs.statSync(mapFile) : null;
 const mapSize = mapStat ? mapStat.size : 0;
 
-process.stdout.write(`dist/react-loading.js ${size} bytes (2.0.3 was ${PUBLISHED_2_0_3})\n`);
-process.stdout.write(`dist/react-loading.js.map ${mapSize} bytes (2.0.3 was 126992)\n`);
+process.stdout.write(
+  `dist/react-loading.js ${size} bytes (2.0.3 was ${PUBLISHED_2_0_3})\n`,
+);
+process.stdout.write(
+  `dist/react-loading.js.map ${mapSize} bytes (2.0.3 was 126992)\n`,
+);
 process.stdout.write(`budget ${BUDGET} bytes\n`);
 
 if (size > BUDGET) {
@@ -60,7 +63,10 @@ forbidden.forEach((token) => {
 if (src.indexOf('require("react")') === -1) {
   fail('CJS build does not externalize react.');
 }
-if (src.indexOf('root["React"]') === -1 || src.indexOf('root["Loading"]') === -1) {
+if (
+  src.indexOf('root["React"]') === -1 ||
+  src.indexOf('root["Loading"]') === -1
+) {
   fail('UMD build does not read the React global or assign Loading.');
 }
 if (src.indexOf("typeof self !== 'undefined' ? self : this") === -1) {

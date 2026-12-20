@@ -35,6 +35,9 @@ jobs:
       - run: npm ci --legacy-peer-deps
       - name: Lint and unit tests with coverage
         run: npm test
+      - name: Format check
+        if: matrix.node == 22
+        run: npm run format:check
       - name: Build
         run: npm run build
       - name: Bundle size

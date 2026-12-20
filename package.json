@@ -14,7 +14,9 @@
     "test:types": "node scripts/typecheck.js",
     "test:links": "node scripts/check-links.mjs",
     "size": "node scripts/size-check.js",
-    "lint": "eslint ./lib/**.jsx ./scripts/*.js ./webpack.config.js --color"
+    "lint": "eslint ./lib/**.jsx ./scripts/*.js ./webpack.config.js --color",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "repository": {
     "type": "git",
@@ -60,6 +62,7 @@
     "jest": "^21.2.1",
     "node-libs-browser": "^2.0.0",
     "np": "^2.14.1",
+    "prettier": "^3.10.2",
     "prop-types": "^15.5.8",
     "raf": "^3.4.0",
     "raw-loader": "^0.5.1",

@@ -1,5 +1,3 @@
-
-
 const fs = require('fs');
 const path = require('path');
 
@@ -14,12 +12,18 @@ const publishedCall = `})(${publishedRoot}, function(`;
 let src = fs.readFileSync(file, 'utf8');
 
 if (src.includes(publishedCall)) {
-  process.stdout.write('UMD root already matches the published 2.0.3 wrapper\n');
+  process.stdout.write(
+    'UMD root already matches the published 2.0.3 wrapper\n',
+  );
 } else if (src.includes(legacyCall)) {
   src = src.replace(legacyCall, publishedCall);
   fs.writeFileSync(file, src);
-  process.stdout.write('Rewrote UMD root to the published self/this expression\n');
+  process.stdout.write(
+    'Rewrote UMD root to the published self/this expression\n',
+  );
 } else {
-  process.stderr.write('Could not find the UMD factory call in dist/react-loading.js\n');
+  process.stderr.write(
+    'Could not find the UMD factory call in dist/react-loading.js\n',
+  );
   process.exit(1);
 }
