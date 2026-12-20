@@ -14,3 +14,10 @@ updates:
     groups:
       npm:
         update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: /demo
+    schedule:
+      interval: weekly
+    groups:
+      demo:
+        update-types: [minor, patch]

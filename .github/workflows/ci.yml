@@ -87,6 +87,19 @@ jobs:
       - name: Client and server tests
         run: npx vitest run
 
+  demo:
+    name: Demo build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: demo
+      - run: npm run build
+        working-directory: demo
+
   fixtures:
     name: Type and consumer fixtures
     runs-on: ubuntu-latest
@@ -105,7 +118,7 @@ jobs:
   all-checks:
     name: All checks passed
     if: always()
-    needs: [test, package, react, fixtures]
+    needs: [test, package, react, demo, fixtures]
     runs-on: ubuntu-latest
     steps:
       - name: Every job succeeded

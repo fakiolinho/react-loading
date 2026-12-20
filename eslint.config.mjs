@@ -12,11 +12,13 @@ export default tseslint.config(
       'node_modules/**',
       '.tmp/**',
       'fixtures/**',
+      'demo/dist/**',
+      'demo/node_modules/**',
     ],
   },
   eslint.configs.recommended,
   {
-    files: ['scripts/**/*.mjs', 'eslint.config.mjs'],
+    files: ['scripts/**/*.mjs', 'eslint.config.mjs', 'demo/vite.config.js'],
     languageOptions: {
       globals: globals.node,
     },
@@ -25,6 +27,12 @@ export default tseslint.config(
     files: ['test/**/*.{ts,tsx}'],
     languageOptions: {
       globals: { ...globals.browser, ...globals.node },
+    },
+  },
+  {
+    files: ['demo/src/**/*.{ts,tsx}'],
+    languageOptions: {
+      globals: globals.browser,
     },
   },
   ...tseslint.configs.recommended,
