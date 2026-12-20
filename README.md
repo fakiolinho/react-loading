@@ -2,22 +2,28 @@
 
 [![CI](https://github.com/fakiolinho/react-loading/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/fakiolinho/react-loading/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/react-loading)](https://www.npmjs.com/package/react-loading) [![license](https://img.shields.io/npm/l/react-loading)](https://github.com/fakiolinho/react-loading/blob/main/LICENSE)
 
-> **The stable release is 2.x.** This page documents 3.0, which is a prerelease on the `next` dist tag and is not what `npm i react-loading` installs.
+> **3.x is the stable release.** `npm i react-loading` installs 3.0.0.
 >
-> Stay on the current release with `npm i react-loading@2`.
+> Need to stay on 2.x? Use `npm i react-loading@2`.
 > Read the [2.x documentation](https://github.com/fakiolinho/react-loading/blob/v2/README.md), the [migration guide](https://github.com/fakiolinho/react-loading/blob/main/MIGRATION.md), or try the [live demo](https://fakiolinho.github.io/react-loading/).
 
 Easy to use loading animations for React 18 and 19. Uses SVG animations from Brent Jackson's [loading](https://github.com/jxnblk/loading) project. This is a web-only component for React DOM; React Native is not supported.
 
 ## Installation
 
-Stable 2.x:
+Stable 3.x:
+
+```bash
+npm i react-loading
+```
+
+Stay on 2.x:
 
 ```bash
 npm i react-loading@2
 ```
 
-3.0.0 prerelease (currently `3.0.0-next.0`):
+Prereleases for upcoming versions are published on the `next` dist tag:
 
 ```bash
 npm i react-loading@next
