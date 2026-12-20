@@ -12,6 +12,7 @@
     "test": "jest",
     "test:compat": "node scripts/compat-matrix.js",
     "test:types": "node scripts/typecheck.js",
+    "test:links": "node scripts/check-links.mjs",
     "size": "node scripts/size-check.js",
     "lint": "eslint ./lib/**.jsx ./scripts/*.js ./webpack.config.js --color"
   },
