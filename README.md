@@ -83,7 +83,7 @@ Other `<div>` attributes are passed through. `height` and `width` are `number | 
 
 Push an annotated tag on the `v2` branch, for example `v2.0.5`. GitHub Actions (`.github/workflows/release.yml`) checks that the tag matches `package.json`, runs CI, publishes to npm with trusted publishing, and opens a GitHub release from the changelog. Do not run `npm publish` by hand.
 
-`latest` on npm points to 3.x. A 2.x release publishes on the npm `v2` dist tag and does not move `latest`. A prerelease (any version that contains a hyphen) and any major other than 2 publish on the `next` dist tag and do not move `latest`.
+`latest` on npm points to 3.x. A 2.x release publishes on the npm `v2-latest` dist tag and does not move `latest`. A prerelease (any version that contains a hyphen) and any major other than 2 publish on the `next` dist tag and do not move `latest`.
 
 ## Credits
 
