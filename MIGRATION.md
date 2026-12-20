@@ -20,7 +20,7 @@ npm i react-loading@2
 
 2.x stays on the [`v2` branch](https://github.com/fakiolinho/react-loading/blob/v2/README.md). It keeps getting security and React compatibility fixes, and it will not take a breaking change.
 
-3.x prereleases publish to the npm dist tag `next`, not `latest`. `npm i react-loading` keeps installing 2.x until a later release moves `latest`.
+`npm i react-loading` installs the stable 3.x release. New 2.x releases publish to the npm `v2` dist tag, and `npm i react-loading@2` always selects the latest 2.x version.
 
 ## Breaking changes
 

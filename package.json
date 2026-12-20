@@ -1,6 +1,6 @@
 {
   "name": "react-loading",
-  "version": "3.0.0-next.0",
+  "version": "3.0.0",
   "description": "React loading component",
   "type": "commonjs",
   "main": "./dist/index.cjs",
@@ -35,7 +35,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc --noEmit && tsc -p demo/tsconfig.json --noEmit",
+    "ts-check": "tsc --noEmit && tsc -p demo/tsconfig.json --noEmit",
+    "typecheck": "npm run ts-check",
     "demo:dev": "vite --config demo/vite.config.mjs",
     "demo:build": "tsc -p demo/tsconfig.json --noEmit && vite build --config demo/vite.config.mjs",
     "test": "vitest run --coverage",
@@ -44,7 +45,7 @@
     "test:types": "node scripts/type-fixtures.mjs",
     "test:consumers": "node scripts/consumer-fixtures.mjs",
     "test:links": "node scripts/check-links.mjs",
-    "check": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build && npm run size && npm run demo:build",
+    "check": "npm run lint && npm run format:check && npm run ts-check && npm test && npm run build && npm run size && npm run demo:build",
     "prepublishOnly": "npm run build"
   },
   "repository": {

@@ -37,7 +37,7 @@ npm install
 | Install          | `npm install`          |
 | Lint             | `npm run lint`         |
 | Format           | `npm run format:check` |
-| Types            | `npm run typecheck`    |
+| Types            | `npm run ts-check`     |
 | Tests            | `npm test`             |
 | Build            | `npm run build`        |
 | Size             | `npm run size`         |
