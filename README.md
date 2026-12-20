@@ -1,14 +1,13 @@
 # react-loading
 
-[![CI](https://github.com/fakiolinho/react-loading/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/fakiolinho/react-loading/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/react-loading)](https://www.npmjs.com/package/react-loading)
+[![CI](https://github.com/fakiolinho/react-loading/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/fakiolinho/react-loading/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/react-loading)](https://www.npmjs.com/package/react-loading) [![license](https://img.shields.io/npm/l/react-loading)](https://github.com/fakiolinho/react-loading/blob/main/LICENSE)
 
-> **The stable release is 2.x.** This page documents 3, which is a prerelease on the `next` dist tag and is not what `npm i react-loading` installs.
+> **The stable release is 2.x.** This page documents 3.0, which is a prerelease on the `next` dist tag and is not what `npm i react-loading` installs.
 >
 > Stay on the current release with `npm i react-loading@2`.
-> Read the [2.x documentation](https://github.com/fakiolinho/react-loading/blob/v2/README.md)
-> or the [migration guide](MIGRATION.md).
+> Read the [2.x documentation](https://github.com/fakiolinho/react-loading/blob/v2/README.md), the [migration guide](https://github.com/fakiolinho/react-loading/blob/main/MIGRATION.md), or try the [live demo](https://fakiolinho.github.io/react-loading/).
 
-Easy to use loading animations for React 18 and 19. Uses SVG animations from Brent Jackson's [loading](https://github.com/jxnblk/loading) project.
+Easy to use loading animations for React 18 and 19. Uses SVG animations from Brent Jackson's [loading](https://github.com/jxnblk/loading) project. This is a web-only component for React DOM; React Native is not supported.
 
 ## Installation
 
@@ -18,7 +17,7 @@ Stable 2.x:
 npm i react-loading@2
 ```
 
-3.0.0 prerelease, after it has been published to `next`:
+3.0.0 prerelease (currently `3.0.0-next.0`):
 
 ```bash
 npm i react-loading@next
@@ -27,6 +26,8 @@ npm i react-loading@next
 Peer dependencies are `react` `>=18` and `react-dom` `>=18` (`react-dom` is what server rendering uses).
 
 ## Loading types
+
+Preview every type in the [live demo](https://fakiolinho.github.io/react-loading/).
 
 - blank
 - balls
@@ -88,8 +89,12 @@ Other attributes (`id`, `aria-label`, `onClick`, and the rest of a `div`) are pa
 
 ## Docs
 
-[Migration from 2.x](MIGRATION.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
+[Live demo](https://fakiolinho.github.io/react-loading/) · [Migration from 2.x](https://github.com/fakiolinho/react-loading/blob/main/MIGRATION.md) · [Changelog](https://github.com/fakiolinho/react-loading/blob/main/CHANGELOG.md) · [Contributing](https://github.com/fakiolinho/react-loading/blob/main/CONTRIBUTING.md) · [Security](https://github.com/fakiolinho/react-loading/blob/main/SECURITY.md) · [Code of Conduct](https://github.com/fakiolinho/react-loading/blob/main/CODE_OF_CONDUCT.md)
+
+## Credits
+
+Originally created by Cezary Wojtkowski and maintained by [Marios Fakiolas](https://github.com/fakiolinho). SVG animations from Brent Jackson's [loading](https://github.com/jxnblk/loading) project.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/fakiolinho/react-loading/blob/main/LICENSE)

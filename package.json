@@ -43,6 +43,7 @@
     "size": "node scripts/size-check.mjs",
     "test:types": "node scripts/type-fixtures.mjs",
     "test:consumers": "node scripts/consumer-fixtures.mjs",
+    "test:links": "node scripts/check-links.mjs",
     "check": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build && npm run size && npm run demo:build",
     "prepublishOnly": "npm run build"
   },
@@ -64,7 +65,7 @@
   "bugs": {
     "url": "https://github.com/fakiolinho/react-loading/issues"
   },
-  "homepage": "https://github.com/fakiolinho/react-loading",
+  "homepage": "https://fakiolinho.github.io/react-loading/",
   "peerDependencies": {
     "react": ">=18",
     "react-dom": ">=18"
