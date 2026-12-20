@@ -3,9 +3,10 @@
 #   2. npm publishes with trusted publishing (OIDC) and provenance, with no npm token;
 #   3. a prerelease (a version that contains a hyphen) and any major other than 2
 #      publish on the next dist tag and do not move latest. A 2.x release goes to
-#      latest while npm latest is still 2.x, otherwise it uses the v2 dist tag;
+#      latest while npm latest is still 2.x, otherwise it uses the v2-latest dist tag;
 #   4. a GitHub Release is created from the matching CHANGELOG section.
-# Do not set NPM_TOKEN. npmjs.com must list this workflow as a trusted publisher.
+# Do not set NPM_TOKEN. npmjs.com must list this workflow as a trusted publisher
+# with npm publish and npm dist-tag permissions.
 name: Release
 
 on:
@@ -97,8 +98,8 @@ jobs:
                 echo "args=--tag next" >> "$GITHUB_OUTPUT"
                 echo "major $major publishes on dist tag next until latest is moved by hand"
               elif [ "$latest_major" != "2" ]; then
-                echo "args=--tag v2" >> "$GITHUB_OUTPUT"
-                echo "npm latest is $latest, so $VERSION publishes on dist tag v2"
+                echo "args=--tag v2-latest" >> "$GITHUB_OUTPUT"
+                echo "npm latest is $latest, so $VERSION publishes on dist tag v2-latest"
               else
                 echo "args=" >> "$GITHUB_OUTPUT"
                 echo "npm latest is $latest, so $VERSION publishes on dist tag latest"
