@@ -2,9 +2,9 @@
 
 **This is the 2.x line** ([`v2` branch](https://github.com/fakiolinho/react-loading/tree/v2)). It keeps the same import, props, defaults, and rendered markup as 2.0.3.
 
-The next major version is planned in [issue #88](https://github.com/fakiolinho/react-loading/issues/88).
+**Using react-loading 3?** The next major is in prerelease on the `next` dist tag. See the [3.x documentation](https://github.com/fakiolinho/react-loading/blob/main/README.md) and the [migration guide](https://github.com/fakiolinho/react-loading/blob/main/MIGRATION.md).
 
-[![CI](https://github.com/fakiolinho/react-loading/actions/workflows/ci.yml/badge.svg?branch=v2)](https://github.com/fakiolinho/react-loading/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/react-loading)](https://www.npmjs.com/package/react-loading) [![coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/fakiolinho/react-loading/actions/workflows/ci.yml)
+[![CI](https://github.com/fakiolinho/react-loading/actions/workflows/ci.yml/badge.svg?branch=v2)](https://github.com/fakiolinho/react-loading/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/react-loading)](https://www.npmjs.com/package/react-loading) [![license](https://img.shields.io/npm/l/react-loading)](https://github.com/fakiolinho/react-loading/blob/v2/LICENSE) [![coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/fakiolinho/react-loading/actions/workflows/ci.yml)
 
 Easy to use loading animations for React projects. Uses SVG animations from Brent Jackson's [loading](https://github.com/jxnblk/loading) project.
 
@@ -25,7 +25,7 @@ yarn add react-loading
 
 ## Demo
 
-Check [here](https://codesandbox.io/s/mqx0ql55qp)
+Try the [live demo](https://fakiolinho.github.io/react-loading/). It runs the 3.x prerelease, which uses the same animation types and props as 2.x.
 
 ## Loading Types
 
@@ -82,6 +82,10 @@ Push an annotated tag on the `v2` branch, for example `v2.0.5`. GitHub Actions (
 
 A 2.x release goes to the npm `latest` dist tag while `latest` is still a 2.x version. After that it goes to the `v2` dist tag. A prerelease (any version that contains a hyphen) and any major other than 2 publish on the `next` dist tag and do not move `latest`.
 
+## Credits
+
+Originally created by Cezary Wojtkowski and maintained by [Marios Fakiolas](https://github.com/fakiolinho). SVG animations from Brent Jackson's [loading](https://github.com/jxnblk/loading) project.
+
 ## License
 
-MIT
+[MIT](https://github.com/fakiolinho/react-loading/blob/v2/LICENSE)

@@ -83,10 +83,20 @@ jobs:
       - name: Typecheck
         run: npm run test:types
 
+  links:
+    name: Documentation links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node scripts/check-links.mjs
+
   all-checks:
     name: All checks passed
     if: always()
-    needs: [test, package, compat]
+    needs: [test, package, compat, links]
     runs-on: ubuntu-latest
     steps:
       - name: Every job succeeded
