@@ -1,6 +1,6 @@
 # Pushing a 3.x tag publishes a prerelease or a 3.x build to npm dist tag `next`.
-# This workflow never publishes to `latest` on a tag. Moving `latest` is a
-# manual workflow_dispatch decision for an already-published stable 3.x version.
+# This workflow never publishes to `latest` on a tag. Moving `latest` to a stable
+# 3.x version or tagging a 2.x version as `v2-latest` is a manual workflow_dispatch.
 # Trusted publishing uses OIDC. Do not set NPM_TOKEN.
 # npmjs.com must list .github/workflows/release.yml as a trusted publisher with
 # npm publish and npm dist-tag permissions.
@@ -14,11 +14,11 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Stable 3.x version already published on the next dist tag'
+        description: 'Published version to tag (3.x -> latest, 2.x -> v2-latest)'
         required: true
         type: string
       confirm:
-        description: 'Confirm moving npm latest to this version'
+        description: 'Confirm moving the npm dist tag to this version'
         required: true
         default: 'no'
         type: choice
@@ -143,7 +143,7 @@ jobs:
 
   promote-latest:
     name: Promote next to latest
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && !startsWith(inputs.version, '2.')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -175,7 +175,7 @@ jobs:
               process.exit(1);
             }
           ' "$VERSION"
-          next=$(npm view react-loading@next version)
+          next=$(node scripts/npm-dist-tag.mjs next)
           if [ "$next" != "$VERSION" ]; then
             echo "::error::npm next is $next, not $VERSION. Publish the stable version on next first."
             exit 1
@@ -185,7 +185,7 @@ jobs:
             echo "::error::react-loading@$VERSION is not published on npm."
             exit 1
           fi
-          latest=$(npm view react-loading@latest version)
+          latest=$(node scripts/npm-dist-tag.mjs latest)
           echo "Current latest: $latest; promoting: $VERSION"
           node -e '
             const [to, from] = process.argv.slice(1);
@@ -211,9 +211,83 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
         run: |
-          latest=$(npm view react-loading@latest version)
-          if [ "$latest" != "$VERSION" ]; then
-            echo "::error::npm latest is $latest after promotion, expected $VERSION."
+          for attempt in 1 2 3 4 5 6; do
+            latest=$(node scripts/npm-dist-tag.mjs latest)
+            if [ "$latest" = "$VERSION" ]; then
+              echo "npm latest is now $latest"
+              exit 0
+            fi
+            echo "Waiting for npm latest to show $VERSION (currently $latest)..."
+            sleep 5
+          done
+          echo "::error::npm latest is $latest after promotion, expected $VERSION."
+          exit 1
+
+  tag-v2-latest:
+    name: Tag 2.x as v2-latest
+    if: github.event_name == 'workflow_dispatch' && startsWith(inputs.version, '2.')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Recent npm
+        run: |
+          npm install -g npm@11
+          npm --version
+          node -e 'const p=process.argv[1].split(".").map(Number); if (p[0]<11 || (p[0]===11 && (p[1]<5 || (p[1]===5 && p[2]<1)))) { console.error("npm "+process.argv[1]+" is older than 11.5.1"); process.exit(1); }' "$(npm --version)"
+      - name: Validate the v2-latest tag
+        env:
+          VERSION: ${{ inputs.version }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          if [ "$CONFIRM" != "yes" ]; then
+            echo "::error::Set confirm to yes to tag $VERSION as v2-latest."
             exit 1
           fi
-          echo "npm latest is now $latest"
+          node -e '
+            const version = process.argv[1];
+            if (!/^2\.[0-9]+\.[0-9]+$/.test(version)) {
+              console.error(`Not a stable 2.x version: ${version}`);
+              process.exit(1);
+            }
+          ' "$VERSION"
+          published=$(npm view "react-loading@$VERSION" version)
+          if [ "$published" != "$VERSION" ]; then
+            echo "::error::react-loading@$VERSION is not published on npm."
+            exit 1
+          fi
+          latest=$(node scripts/npm-dist-tag.mjs latest)
+          case "$latest" in
+            3.*)
+              echo "Current latest: $latest; tagging 2.x as v2-latest: $VERSION"
+              ;;
+            *)
+              echo "::error::npm latest is $latest; move latest to 3.x before tagging v2-latest."
+              exit 1
+              ;;
+          esac
+      - name: Set v2-latest dist tag
+        env:
+          VERSION: ${{ inputs.version }}
+        run: npm dist-tag add "react-loading@$VERSION" v2-latest
+      - name: Verify v2-latest
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            tagged=$(node scripts/npm-dist-tag.mjs v2-latest)
+            if [ "$tagged" = "$VERSION" ]; then
+              echo "npm v2-latest is now $tagged"
+              exit 0
+            fi
+            echo "Waiting for npm v2-latest to show $VERSION (currently $tagged)..."
+            sleep 5
+          done
+          echo "::error::npm v2-latest is $tagged after tagging, expected $VERSION."
+          exit 1
