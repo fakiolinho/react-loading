@@ -51,9 +51,11 @@ GitHub Actions (`.github/workflows/ci.yml`) runs those checks on pull requests a
 | ------------------------------- | ------------------------------------------------------ |
 | `src/index.tsx`                 | The component: props, the delay, and the wrapper `div` |
 | `src/animations/`               | One React SVG component per loading type               |
+| `demo/`                         | Vite demo deployed to GitHub Pages                     |
 | `test/`                         | Vitest and React Testing Library                       |
 | `tsup.config.ts`                | ESM and CommonJS build, with generated declarations    |
 | `.github/workflows/ci.yml`      | CI                                                     |
+| `.github/workflows/pages.yml`   | Builds and deploys the demo to GitHub Pages            |
 | `.github/workflows/release.yml` | Publishes a 3.x tag to the npm `next` dist tag         |
 
 ## Rules for changes

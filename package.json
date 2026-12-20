@@ -35,13 +35,15 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p demo/tsconfig.json --noEmit",
+    "demo:dev": "vite --config demo/vite.config.mjs",
+    "demo:build": "tsc -p demo/tsconfig.json --noEmit && vite build --config demo/vite.config.mjs",
     "test": "vitest run --coverage",
     "test:watch": "vitest",
     "size": "node scripts/size-check.mjs",
     "test:types": "node scripts/type-fixtures.mjs",
     "test:consumers": "node scripts/consumer-fixtures.mjs",
-    "check": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build && npm run size",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build && npm run size && npm run demo:build",
     "prepublishOnly": "npm run build"
   },
   "repository": {
@@ -74,6 +76,7 @@
     "@testing-library/react": "^16.3.3",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^9.39.5",
     "eslint-plugin-react": "^7.37.5",
@@ -87,6 +90,7 @@
     "tsup": "^9.0.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.4",
     "vitest": "^5.1.2"
   },
   "engines": {
