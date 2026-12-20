@@ -227,6 +227,7 @@ input[type='range'] {
 }
 
 .card {
+  position: relative;
   display: grid;
   grid-template-rows: 1fr auto;
   overflow: hidden;
@@ -259,28 +260,37 @@ input[type='range'] {
   padding: 14px;
 }
 
-.type-button {
+.type-label {
   width: 100%;
   padding: 10px 12px;
-  border: 0;
   border-top: 1px solid var(--border);
-  background: transparent;
   color: var(--muted);
-  font: inherit;
   font-size: 0.86rem;
   font-weight: 600;
+  text-align: center;
+}
+
+.card:hover .type-label,
+.card--selected .type-label {
+  color: var(--text);
+}
+
+.tile-button {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
   cursor: pointer;
 }
 
-.type-button:hover {
-  color: var(--text);
+.tile-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
 }
 
-.card--selected .type-button {
-  color: var(--text);
-}
-
-.type-button:focus-visible,
 .copy-button:focus-visible,
 .links a:focus-visible,
 input:focus-visible {

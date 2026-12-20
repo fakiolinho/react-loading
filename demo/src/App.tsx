@@ -1,5 +1,57 @@
 import { useEffect, useState } from 'react';
+import { Highlight, type PrismTheme } from 'prism-react-renderer';
 import ReactLoading, { type LoadingType } from 'react-loading';
+
+const codeTheme: PrismTheme = {
+  plain: {
+    color: '#e2e8f0',
+    backgroundColor: 'rgba(2, 6, 23, 0.62)',
+  },
+  styles: [
+    {
+      types: ['comment', 'prolog', 'doctype', 'cdata'],
+      style: { color: '#64748b', fontStyle: 'italic' },
+    },
+    {
+      types: ['punctuation'],
+      style: { color: '#94a3b8' },
+    },
+    {
+      types: ['tag', 'selector'],
+      style: { color: '#7dd3fc' },
+    },
+    {
+      types: ['attr-name', 'property'],
+      style: { color: '#fbbf24' },
+    },
+    {
+      types: ['attr-value', 'string', 'char', 'inserted'],
+      style: { color: '#86efac' },
+    },
+    {
+      types: ['keyword', 'atrule'],
+      style: { color: '#c084fc' },
+    },
+    {
+      types: ['number', 'boolean'],
+      style: { color: '#fda4af' },
+    },
+    {
+      types: [
+        'function',
+        'class-name',
+        'maybe-class-name',
+        'imports',
+        'builtin',
+      ],
+      style: { color: '#f0abfc' },
+    },
+    {
+      types: ['operator', 'entity', 'url', 'variable'],
+      style: { color: '#bae6fd' },
+    },
+  ],
+};
 
 const loadingTypes: LoadingType[] = [
   'blank',
@@ -163,16 +215,18 @@ function App() {
                       delay={delay}
                     />
                   </div>
+                  <span className="type-label" aria-hidden="true">
+                    {loadingType}
+                  </span>
                   <button
                     type="button"
-                    className="type-button"
+                    className="tile-button"
+                    aria-label={`Select ${loadingType} loading type`}
                     aria-pressed={selected}
                     onClick={() => {
                       setType(loadingType);
                     }}
-                  >
-                    {loadingType}
-                  </button>
+                  />
                 </article>
               );
             })}
@@ -189,9 +243,19 @@ function App() {
               {copied ? 'Copied' : 'Copy'}
             </button>
           </div>
-          <pre>
-            <code>{snippet}</code>
-          </pre>
+          <Highlight theme={codeTheme} code={snippet} language="jsx">
+            {({ className, tokens, getLineProps, getTokenProps }) => (
+              <pre className={className}>
+                {tokens.map((line, lineIndex) => (
+                  <div key={lineIndex} {...getLineProps({ line })}>
+                    {line.map((token, tokenIndex) => (
+                      <span key={tokenIndex} {...getTokenProps({ token })} />
+                    ))}
+                  </div>
+                ))}
+              </pre>
+            )}
+          </Highlight>
         </section>
       </main>
 
