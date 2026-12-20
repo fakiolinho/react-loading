@@ -73,7 +73,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs those checks on pull requests a
 
 ## Releases
 
-Maintainers publish by pushing a tag that matches `package.json`, such as `v3.0.0-next.0`. GitHub Actions publishes to npm with trusted publishing. 3.x tags go to the `next` dist tag and do not move `latest`. See [MIGRATION.md](MIGRATION.md).
+Maintainers publish by pushing a tag that matches `package.json`, such as `v3.0.0-next.0`. GitHub Actions publishes to npm with trusted publishing. 3.x tags go to the `next` dist tag and do not move `latest`. To promote an already-published stable 3.x version from `next` to `latest`, manually run the `Release` workflow with that version and confirm `yes`; the `promote-latest` job checks it is the current `next` version and newer than `latest` before moving the dist tag. See [MIGRATION.md](MIGRATION.md).
 
 ## License
 
