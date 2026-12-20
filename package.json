@@ -85,6 +85,7 @@
     "globals": "^17.15.0",
     "jsdom": "^31.0.1",
     "prettier": "^3.10.2",
+    "prism-react-renderer": "^2.4.1",
     "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
