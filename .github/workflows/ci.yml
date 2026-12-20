@@ -98,6 +98,16 @@ jobs:
       - run: npm ci
       - run: npm run demo:build
 
+  links:
+    name: Documentation links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node scripts/check-links.mjs
+
   fixtures:
     name: Type and consumer fixtures
     runs-on: ubuntu-latest
@@ -116,7 +126,7 @@ jobs:
   all-checks:
     name: All checks passed
     if: always()
-    needs: [test, package, react, demo, fixtures]
+    needs: [test, package, react, demo, fixtures, links]
     runs-on: ubuntu-latest
     steps:
       - name: Every job succeeded
