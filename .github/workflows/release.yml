@@ -1,7 +1,9 @@
 # Pushing a 3.x tag publishes a prerelease or a 3.x build to npm dist tag `next`.
-# This workflow never publishes to `latest`. Moving `latest` is a later maintainer
-# decision (issue #88). Trusted publishing uses OIDC. Do not set NPM_TOKEN.
-# npmjs.com must list .github/workflows/release.yml as a trusted publisher.
+# This workflow never publishes to `latest` on a tag. Moving `latest` is a
+# manual workflow_dispatch decision for an already-published stable 3.x version.
+# Trusted publishing uses OIDC. Do not set NPM_TOKEN.
+# npmjs.com must list .github/workflows/release.yml as a trusted publisher with
+# npm publish and npm dist-tag permissions.
 name: Release
 
 on:
@@ -9,6 +11,20 @@ on:
     tags:
       - 'v*.*.*'
       - 'v3.*-next.*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Stable 3.x version already published on the next dist tag'
+        required: true
+        type: string
+      confirm:
+        description: 'Confirm moving npm latest to this version'
+        required: true
+        default: 'no'
+        type: choice
+        options:
+          - 'no'
+          - 'yes'
 
 permissions:
   contents: read
@@ -16,6 +32,7 @@ permissions:
 jobs:
   version:
     name: Check the version
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.v.outputs.version }}
@@ -39,11 +56,13 @@ jobs:
 
   checks:
     name: Checks
+    if: github.event_name == 'push'
     needs: version
     uses: ./.github/workflows/ci.yml
 
   publish:
     name: Publish to npm and GitHub
+    if: github.event_name == 'push'
     needs: [version, checks]
     runs-on: ubuntu-latest
     permissions:
@@ -121,3 +140,80 @@ jobs:
             --notes-file notes.md \
             --verify-tag \
             "${flags[@]}"
+
+  promote-latest:
+    name: Promote next to latest
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Recent npm
+        run: |
+          npm install -g npm@11
+          npm --version
+          node -e 'const p=process.argv[1].split(".").map(Number); if (p[0]<11 || (p[0]===11 && (p[1]<5 || (p[1]===5 && p[2]<1)))) { console.error("npm "+process.argv[1]+" is older than 11.5.1"); process.exit(1); }' "$(npm --version)"
+      - name: Validate the promotion
+        env:
+          VERSION: ${{ inputs.version }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          if [ "$CONFIRM" != "yes" ]; then
+            echo "::error::Set confirm to yes to promote $VERSION to latest."
+            exit 1
+          fi
+          node -e '
+            const version = process.argv[1];
+            if (!/^3\.[0-9]+\.[0-9]+$/.test(version)) {
+              console.error(`Not a stable 3.x version: ${version}`);
+              process.exit(1);
+            }
+          ' "$VERSION"
+          next=$(npm view react-loading@next version)
+          if [ "$next" != "$VERSION" ]; then
+            echo "::error::npm next is $next, not $VERSION. Publish the stable version on next first."
+            exit 1
+          fi
+          published=$(npm view "react-loading@$VERSION" version)
+          if [ "$published" != "$VERSION" ]; then
+            echo "::error::react-loading@$VERSION is not published on npm."
+            exit 1
+          fi
+          latest=$(npm view react-loading@latest version)
+          echo "Current latest: $latest; promoting: $VERSION"
+          node -e '
+            const [to, from] = process.argv.slice(1);
+            const parse = (v) => v.split(".").map(Number);
+            const [a, b] = [parse(to), parse(from)];
+            const newer =
+              a[0] > b[0] ||
+              (a[0] === b[0] &&
+                (a[1] > b[1] ||
+                  (a[1] === b[1] && a[2] > b[2])));
+            if (!newer) {
+              console.error(
+                `Refusing to move latest backwards or sideways: ${to} <= ${from}`,
+              );
+              process.exit(1);
+            }
+          ' "$VERSION" "$latest"
+      - name: Move latest dist tag
+        env:
+          VERSION: ${{ inputs.version }}
+        run: npm dist-tag add "react-loading@$VERSION" latest
+      - name: Verify latest
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          latest=$(npm view react-loading@latest version)
+          if [ "$latest" != "$VERSION" ]; then
+            echo "::error::npm latest is $latest after promotion, expected $VERSION."
+            exit 1
+          fi
+          echo "npm latest is now $latest"
