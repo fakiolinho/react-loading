@@ -1,5 +1,3 @@
-
-
 const { spawnSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
@@ -26,7 +24,9 @@ function writeJson(file, value) {
 function run(command, args, cwd) {
   const result = spawnSync(command, args, { cwd, encoding: 'utf8' });
   if (result.status !== 0) {
-    throw new Error(`${command} ${args.join(' ')} failed\n${result.stdout || ''}${result.stderr || ''}`);
+    throw new Error(
+      `${command} ${args.join(' ')} failed\n${result.stdout || ''}${result.stderr || ''}`,
+    );
   }
   return result;
 }
@@ -34,19 +34,21 @@ function run(command, args, cwd) {
 function npmInstall(dir, packages) {
   ensureDir(dir);
   if (!fs.existsSync(path.join(dir, 'package.json'))) {
-    writeJson(path.join(dir, 'package.json'), { name: path.basename(dir), private: true });
+    writeJson(path.join(dir, 'package.json'), {
+      name: path.basename(dir),
+      private: true,
+    });
   }
   const marker = path.join(dir, 'node_modules', '.installed');
   const stamp = packages.join(',');
   if (fs.existsSync(marker) && fs.readFileSync(marker, 'utf8') === stamp) {
     return;
   }
-  run('npm', [
-    'install',
-    '--no-save',
-    '--no-package-lock',
-    '--silent',
-  ].concat(packages), dir);
+  run(
+    'npm',
+    ['install', '--no-save', '--no-package-lock', '--silent'].concat(packages),
+    dir,
+  );
   fs.writeFileSync(marker, stamp);
 }
 
@@ -58,7 +60,9 @@ function installTools() {
   const tscRoot = path.join(tmp, 'tsc');
   npmInstall(tscRoot, ['typescript@5.6.3']);
   typeVersions.forEach((entry) => {
-    npmInstall(path.join(tmp, `cache-${entry.name}`), [`@types/react@${entry.version}`]);
+    npmInstall(path.join(tmp, `cache-${entry.name}`), [
+      `@types/react@${entry.version}`,
+    ]);
   });
   return path.join(tscRoot, 'node_modules', 'typescript', 'bin', 'tsc');
 }
@@ -76,9 +80,18 @@ function placePackage(dir, dts) {
 }
 
 function placeTypes(dir, cacheName) {
-  const from = path.join(tmp, `cache-${cacheName}`, 'node_modules', '@types', 'react');
+  const from = path.join(
+    tmp,
+    `cache-${cacheName}`,
+    'node_modules',
+    '@types',
+    'react',
+  );
   const to = path.join(dir, 'node_modules', '@types', 'react');
-  fs.rmSync(path.join(dir, 'node_modules', '@types'), { recursive: true, force: true });
+  fs.rmSync(path.join(dir, 'node_modules', '@types'), {
+    recursive: true,
+    force: true,
+  });
   ensureDir(path.dirname(to));
   copyDir(from, to);
 }
@@ -158,32 +171,44 @@ function checkSingleVersions(tscBin) {
     const dir = path.join(tmp, `single-${entry.name}`);
     fs.rmSync(dir, { recursive: true, force: true });
     ensureDir(dir);
-    writeJson(path.join(dir, 'package.json'), { name: `single-${entry.name}`, private: true });
+    writeJson(path.join(dir, 'package.json'), {
+      name: `single-${entry.name}`,
+      private: true,
+    });
     placePackage(dir, indexDts);
     placeTypes(dir, entry.name);
     fs.writeFileSync(path.join(dir, 'ok.tsx'), okSource);
     writeJson(path.join(dir, 'tsconfig.json'), tsconfig(['ok.tsx']));
     const ok = tsc(tscBin, dir);
     if (ok.status !== 0) {
-      throw new Error(`@types/react ${entry.version} rejected valid usage\n${ok.stdout}${ok.stderr}`);
+      throw new Error(
+        `@types/react ${entry.version} rejected valid usage\n${ok.stdout}${ok.stderr}`,
+      );
     }
 
     Object.keys(badFiles).forEach((fileName) => {
       const badDir = path.join(tmp, `bad-${entry.name}-${fileName}`);
       fs.rmSync(badDir, { recursive: true, force: true });
       ensureDir(badDir);
-      writeJson(path.join(badDir, 'package.json'), { name: 'bad', private: true });
+      writeJson(path.join(badDir, 'package.json'), {
+        name: 'bad',
+        private: true,
+      });
       placePackage(badDir, indexDts);
       placeTypes(badDir, entry.name);
       fs.writeFileSync(path.join(badDir, fileName), badFiles[fileName]);
       writeJson(path.join(badDir, 'tsconfig.json'), tsconfig([fileName]));
       const bad = tsc(tscBin, badDir);
       if (bad.status === 0) {
-        throw new Error(`@types/react ${entry.version} accepted invalid ${fileName}`);
+        throw new Error(
+          `@types/react ${entry.version} accepted invalid ${fileName}`,
+        );
       }
     });
 
-    process.stdout.write(`@types/react ${entry.version}: valid code passed, invalid code failed\n`);
+    process.stdout.write(
+      `@types/react ${entry.version}: valid code passed, invalid code failed\n`,
+    );
   });
 }
 
@@ -193,10 +218,20 @@ function checkDuplicatePair(tscBin, appTypes, packageTypes) {
   const dir = path.join(tmp, `duplicate-${packageTypes}-in-${appTypes}`);
   fs.rmSync(dir, { recursive: true, force: true });
   ensureDir(dir);
-  writeJson(path.join(dir, 'package.json'), { name: 'duplicate', private: true });
+  writeJson(path.join(dir, 'package.json'), {
+    name: 'duplicate',
+    private: true,
+  });
   placePackage(dir, indexDts);
   placeTypes(dir, appTypes);
-  const nested = path.join(dir, 'node_modules', 'react-loading', 'node_modules', '@types', 'react');
+  const nested = path.join(
+    dir,
+    'node_modules',
+    'react-loading',
+    'node_modules',
+    '@types',
+    'react',
+  );
   ensureDir(path.dirname(nested));
   copyDir(
     path.join(tmp, `cache-${packageTypes}`, 'node_modules', '@types', 'react'),
@@ -215,10 +250,15 @@ function checkDuplicatePair(tscBin, appTypes, packageTypes) {
   const result = tsc(tscBin, dir);
   const output = (result.stdout || '') + (result.stderr || '');
   if (result.status !== 0) {
-    throw new Error(`#66 repro failed for package @types/react ${packageTypes
-    } inside app @types/react ${appTypes}\n${output}`);
+    throw new Error(
+      `#66 repro failed for package @types/react ${
+        packageTypes
+      } inside app @types/react ${appTypes}\n${output}`,
+    );
   }
-  process.stdout.write(`duplicate @types/react package ${packageTypes} / app ${appTypes}: passed\n`);
+  process.stdout.write(
+    `duplicate @types/react package ${packageTypes} / app ${appTypes}: passed\n`,
+  );
 }
 
 function main() {

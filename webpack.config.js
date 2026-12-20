@@ -5,7 +5,8 @@ const webpack = require('webpack');
 // throws "process is not defined" in a plain browser (#64). When `process`
 // exists, the value is the real NODE_ENV, so development prop-type warnings
 // still run and production builds still skip them.
-const nodeEnv = '(typeof process!=="undefined"&&process.env&&process.env.NODE_ENV)';
+const nodeEnv =
+  '(typeof process!=="undefined"&&process.env&&process.env.NODE_ENV)';
 
 module.exports = {
   entry: './lib/react-loading.jsx',
@@ -46,13 +47,16 @@ module.exports = {
     extensions: ['*', '.js', '.jsx', '.json'],
   },
   module: {
-    rules: [{
-      test: /\.jsx?$/,
-      use: 'babel-loader',
-      exclude: /node_modules/,
-    }, {
-      test: /\.svg$/,
-      use: 'raw-loader',
-    }],
+    rules: [
+      {
+        test: /\.jsx?$/,
+        use: 'babel-loader',
+        exclude: /node_modules/,
+      },
+      {
+        test: /\.svg$/,
+        use: 'raw-loader',
+      },
+    ],
   },
 };

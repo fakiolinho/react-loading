@@ -1,0 +1,11 @@
+dist
+coverage
+node_modules
+.tmp
+package-lock.json
+yarn.lock
+*.tgz
+CODE_OF_CONDUCT.md
+.github/ISSUE_TEMPLATE
+.github/dependabot.yml
+.github/pull_request_template.md

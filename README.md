@@ -17,6 +17,7 @@ The UMD file (`dist/react-loading.js`) uses the page's React. Load React before 
 ```
 npm i react-loading
 ```
+
 or
 
 ```
@@ -29,15 +30,15 @@ Try the [live demo](https://fakiolinho.github.io/react-loading/). It runs the 3.
 
 ## Loading Types
 
-* blank
-* balls
-* bars
-* bubbles
-* cubes
-* cylon
-* spin
-* spinningBubbles
-* spokes
+- blank
+- balls
+- bars
+- bubbles
+- cubes
+- cylon
+- spin
+- spinningBubbles
+- spokes
 
 ## Examples
 
@@ -46,7 +47,7 @@ import React from 'react';
 import ReactLoading from 'react-loading';
 
 const Example = ({ type, color }) => (
-	<ReactLoading type={type} color={color} height={667} width={375} />
+  <ReactLoading type={type} color={color} height={667} width={375} />
 );
 
 export default Example;
@@ -57,7 +58,7 @@ import React from 'react';
 import ReactLoading from 'react-loading';
 
 const Example = ({ type, color }) => (
-	<ReactLoading type={type} color={color} height={'20%'} width={'20%'} />
+  <ReactLoading type={type} color={color} height={'20%'} width={'20%'} />
 );
 
 export default Example;
@@ -65,14 +66,14 @@ export default Example;
 
 ### Props
 
-| Name | Type | Default Value |
-|:------:|:------:|:---------------:|
-| type | String | balls |
-| color | String | `#ffffff` |
-| delay | Number | 0 (msecs) |
-| height | Number or String | 64 (px) |
-| width | Number or String | 64 (px) |
-| className | String | `''` |
+|   Name    |       Type       | Default Value |
+| :-------: | :--------------: | :-----------: |
+|   type    |      String      |     balls     |
+|   color   |      String      |   `#ffffff`   |
+|   delay   |      Number      |   0 (msecs)   |
+|  height   | Number or String |    64 (px)    |
+|   width   | Number or String |    64 (px)    |
+| className |      String      |     `''`      |
 
 Other `<div>` attributes are passed through. `height` and `width` are `number | string` in `index.d.ts`. The package is still a class component at runtime. TypeScript sees a function component so it stays valid when a project has two copies of `@types/react` (#66). A `ref` still points at the class instance.
 
