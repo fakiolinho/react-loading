@@ -2,12 +2,26 @@
 
 [![CI](https://github.com/fakiolinho/react-loading/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/fakiolinho/react-loading/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/react-loading)](https://www.npmjs.com/package/react-loading) [![license](https://img.shields.io/npm/l/react-loading)](https://github.com/fakiolinho/react-loading/blob/main/LICENSE)
 
-> **3.x is the stable release.** `npm i react-loading` installs 3.0.0.
+> **3.x is the stable release.** `npm i react-loading` installs 3.0.1.
 >
 > Need to stay on 2.x? Use `npm i react-loading@2`.
 > Read the [2.x documentation](https://github.com/fakiolinho/react-loading/blob/v2/README.md), the [migration guide](https://github.com/fakiolinho/react-loading/blob/main/MIGRATION.md), or try the [live demo](https://fakiolinho.github.io/react-loading/).
 
 Easy to use loading animations for React 18 and 19. Uses SVG animations from Brent Jackson's [loading](https://github.com/jxnblk/loading) project. This is a web-only component for React DOM; React Native is not supported.
+
+## Why 3.x?
+
+2.x still works and stays on the [`v2` branch](https://github.com/fakiolinho/react-loading/blob/v2/README.md) for apps on React 17 or older, but its internals date from an earlier era: a class component, `prop-types`, SVG markup injected as strings with `dangerouslySetInnerHTML`, a webpack UMD bundle, and hand-written types. 3.x rebuilds the same component for modern React apps. The API, defaults, and nine animation types are unchanged.
+
+| Area               | 2.x                                                                             | 3.x                                                                                                                                                                    |
+| :----------------- | :------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| React              | Class component with `prop-types`; 2.0.4 fixed the React 19 crash               | Function component using hooks; `react` and `react-dom` peers are `>=18`; tested with React 18 and 19                                                                  |
+| SSR and Next.js    | SVG strings rendered through `dangerouslySetInnerHTML`; no `"use client"`       | Real React `<svg>` elements, no HTML injection; server rendering tested with `renderToString`; starts with `"use client"` so Next.js App Router can import it directly |
+| TypeScript         | Hand-written `index.d.ts` with an `any` workaround for duplicate `@types/react` | TypeScript source with generated declarations for both ESM and CJS; typed props and `ref`, exported `LoadingType`; no `prop-types`                                     |
+| Build and bundling | UMD bundle (`window.Loading`), `main` only                                      | ESM and CJS builds, `exports` map, `sideEffects: false`; React is external, not bundled                                                                                |
+| Sizing and styles  | `style` replaced `fill`, `height`, and `width`; fixed square SVG box            | `style` merges with `fill`, `height`, and `width`; `height` and `width` size the SVG independently (linear loaders fill the box, circular ones stay round)             |
+
+Apps on React 18 or 19 can upgrade without changing component code; see the [migration guide](https://github.com/fakiolinho/react-loading/blob/main/MIGRATION.md) for the small breaking changes. React 17 and older should stay on `npm i react-loading@2`, which keeps receiving security and React compatibility fixes.
 
 ## Installation
 

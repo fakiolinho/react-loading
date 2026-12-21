@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.1
+
+Released 21 December 2026.
+
+Documentation only. The component code is unchanged.
+
+- README explains why 3.x exists and what it changes compared with 2.x: current React, SSR and Next.js App Router, TypeScript, and the ESM/CommonJS build.
+
 ## 3.0.0
 
 Released 20 December 2026.
