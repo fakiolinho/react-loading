@@ -24,15 +24,15 @@ Please include:
 
 ## Supported versions
 
-The stable supported line is 2.x (`npm i react-loading@2`). 3.x is the prerelease line on the npm `next` dist tag (`3.0.0-next.0` and later). Older tags are listed so a report can name the version it hit.
+The stable supported line is 3.x (`npm i react-loading`). 2.x (`npm i react-loading@2`) stays supported on the `v2` branch for apps on React 17 or older. Prereleases publish to the npm `next` dist tag. Older tags are listed so a report can name the version it hit.
 
 | Line | Tags                                                          |
 | ---- | ------------------------------------------------------------- |
 | 0.1  | v0.1.0 to v0.1.5                                              |
 | 0.2  | v0.2.0 to v0.2.6                                              |
 | 1.0  | v1.0.0 to v1.0.6                                              |
-| 2.x  | v2.0.0 and later 2.x tags. This is the supported stable line. |
-| 3.x  | Prereleases on the `next` dist tag, starting at 3.0.0-next.0. |
+| 2.x  | v2.0.0 and later 2.x tags. Supported on the `v2` branch.      |
+| 3.x  | v3.0.0 and later 3.x tags. This is the supported stable line. |
 
 ## Known limits that are not vulnerabilities
 

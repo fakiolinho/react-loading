@@ -119,7 +119,7 @@ function App() {
     <div className="page">
       <header className="hero">
         <div>
-          <p className="eyebrow">react-loading 3.0 prerelease</p>
+          <p className="eyebrow">react-loading 3.x</p>
           <h1>Loading animations for React</h1>
           <p className="lede">
             Try every animation with live color, size, and delay controls, then
