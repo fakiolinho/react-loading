@@ -17,7 +17,7 @@
 ## Checklist
 
 - [ ] `npm test` passes.
-- [ ] The build still runs if you changed the component or the webpack config.
+- [ ] The build still runs if you changed the component or the build config.
 - [ ] User visible changes are described in the pull request.
 
 ## How it was tested

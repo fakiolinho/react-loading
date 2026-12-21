@@ -37,7 +37,7 @@ body:
     attributes:
       label: react-loading version
       description: "The version from package.json or the tag on the script."
-      placeholder: "2.0.4"
+      placeholder: "3.0.2"
     validations:
       required: true
   - type: input

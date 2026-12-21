@@ -24,7 +24,7 @@ Please include:
 
 ## Supported versions
 
-The stable supported line is 3.x (`npm i react-loading`). 2.x (`npm i react-loading@2`) stays supported on the `v2` branch for apps on React 17 or older. Prereleases publish to the npm `next` dist tag. Older tags are listed so a report can name the version it hit.
+The stable supported line is 3.x (`npm i react-loading`). 2.x (`npm i react-loading@2`) stays supported on the `v2` branch for apps on React 17 or older. Every 3.x release publishes to the npm `next` dist tag first, and stable versions are then promoted to `latest`. Older tags are listed so a report can name the version it hit.
 
 | Line | Tags                                                          |
 | ---- | ------------------------------------------------------------- |

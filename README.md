@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/fakiolinho/react-loading/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/fakiolinho/react-loading/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/react-loading)](https://www.npmjs.com/package/react-loading) [![license](https://img.shields.io/npm/l/react-loading)](https://github.com/fakiolinho/react-loading/blob/main/LICENSE)
 
-> **3.x is the stable release.** `npm i react-loading` installs 3.0.1.
+> **3.x is the stable release.** `npm i react-loading` installs the latest 3.x release.
 >
 > Need to stay on 2.x? Use `npm i react-loading@2`.
 > Read the [2.x documentation](https://github.com/fakiolinho/react-loading/blob/v2/README.md), the [migration guide](https://github.com/fakiolinho/react-loading/blob/main/MIGRATION.md), or try the [live demo](https://fakiolinho.github.io/react-loading/).
@@ -37,7 +37,7 @@ Stay on 2.x:
 npm i react-loading@2
 ```
 
-Prereleases for upcoming versions are published on the `next` dist tag:
+To try the newest 3.x build, including prereleases, install the `next` dist tag:
 
 ```bash
 npm i react-loading@next
@@ -83,7 +83,7 @@ const Example = ({ type, color }) => (
 export default Example;
 ```
 
-The same component is a named export, which is what automatic imports look up:
+`ReactLoading` is also a named export, so editor auto-imports and named imports work:
 
 ```javascript
 import { ReactLoading } from 'react-loading';

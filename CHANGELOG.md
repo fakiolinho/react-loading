@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.0.2
+
+Released 21 December 2026.
+
+Documentation only. The component code is unchanged.
+
+- README no longer pins a patch version and describes the `next` dist tag accurately.
+- Security policy lists 3.x as the supported stable line, with 2.x supported on the `v2` branch.
+- Demo no longer labels 3.x as a prerelease.
+- Contributor docs and issue templates refer to current build tooling and versions.
+
 ## 3.0.1
 
 Released 21 December 2026.

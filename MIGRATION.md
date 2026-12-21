@@ -1,6 +1,6 @@
 # Migrating to react-loading 3
 
-3.0.0 keeps the default import, the prop names, and the defaults. Most apps change nothing except the React version they already run.
+3.x keeps the default import, the prop names, and the defaults. Most apps change nothing except the React version they already run.
 
 ```jsx
 import ReactLoading from 'react-loading';
